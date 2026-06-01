@@ -1,1 +1,3 @@
 google.com, pub-7592146653117120, DIRECT, f08c47fec0942fa0
+# Media.net onaylanınca aşağıdaki satırın yorum işaretini kaldır ve YOUR_CID yerine kendi CID'ini koy:
+# media.net, YOUR_CID, DIRECT, c2c5fc56cef9b340

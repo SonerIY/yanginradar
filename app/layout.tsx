@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import Footer from '@/components/ui/Footer'
-import AdSenseScript from '@/components/ads/AdSenseScript'
+import AdNetworkScripts from '@/components/ads/AdNetworkScripts'
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 import './globals.css'
 
@@ -73,7 +73,7 @@ export default function RootLayout({
             'var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         }}
       >
-        <AdSenseScript />
+        <AdNetworkScripts />
         <ServiceWorkerRegister />
         <a href="#ana-icerik" className="skip-link">
           Ana içeriğe atla

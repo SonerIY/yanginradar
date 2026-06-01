@@ -1,24 +1,38 @@
 import AdUnit from './AdUnit'
+import MediaNetAdUnit from './MediaNetAdUnit'
 
 /**
- * Makale arası (in-article) responsive reklam.
- * Env yoksa hiçbir şey render etmez (placeholder gösterilmez).
+ * Makale arası reklam. AdSense varsa "in-article" fluid, Media.net'te
+ * Standard 300×250 unit kullanılır (Media.net Native genelde elden
+ * yapılandırma ister; ilk versiyon Standard ile başlıyor).
  */
 export default function AdInArticle() {
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT_INARTICLE
+  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+  const adsenseSlot = process.env.NEXT_PUBLIC_ADSENSE_SLOT_INARTICLE
+  const mnCid = process.env.NEXT_PUBLIC_MEDIANET_CID
+  const mnTag = process.env.NEXT_PUBLIC_MEDIANET_TAG_INARTICLE
 
-  if (!client || !slot) return null
+  if (adsenseClient && adsenseSlot) {
+    return (
+      <div className="w-full my-6">
+        <AdUnit
+          slot={adsenseSlot}
+          format="fluid"
+          layout="in-article"
+          responsive
+          style={{ display: 'block', textAlign: 'center' }}
+        />
+      </div>
+    )
+  }
 
-  return (
-    <div className="w-full my-6">
-      <AdUnit
-        slot={slot}
-        format="fluid"
-        layout="in-article"
-        responsive
-        style={{ display: 'block', textAlign: 'center' }}
-      />
-    </div>
-  )
+  if (mnCid && mnTag) {
+    return (
+      <div className="w-full my-6 flex items-center justify-center">
+        <MediaNetAdUnit tagId={mnTag} width={300} height={250} />
+      </div>
+    )
+  }
+
+  return null
 }
