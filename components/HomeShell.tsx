@@ -109,9 +109,7 @@ export default function HomeShell({
             diff={timeFilter === '24h' && confFilter === 'hn' ? diff : 0}
           />
 
-          <div className="border-t border-[#3f3f3c]">
-            <AdSquare />
-          </div>
+          <AdSquare />
 
           {countryNews.length > 0 && (
             <div className="border-t border-[#3f3f3c]">
