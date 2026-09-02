@@ -2,7 +2,9 @@
 // - Web Push event handler (bildirim göster + tıklayınca aç)
 // - Çevrimdışı app shell cache: harita tile'ları ve son sayfa cache'ten gelir
 
-const CACHE_VERSION = 'v2'
+// v3: CARTO → Esri tile geçişi; eski cache'teki watermark'lı CARTO
+// tile'larının temizlenmesi için versiyon bump edildi.
+const CACHE_VERSION = 'v3'
 const STATIC_CACHE = `yr-static-${CACHE_VERSION}`
 const RUNTIME_CACHE = `yr-runtime-${CACHE_VERSION}`
 
@@ -47,8 +49,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url)
 
-  // Bizim domain dışı tile + statik kaynaklar (CartoDB, NASA images)
+  // Harita tile'ları (Esri ArcGIS + geriye dönük CARTO)
   const isTile =
+    url.hostname.includes('server.arcgisonline.com') ||
+    url.hostname.includes('arcgisonline.com') ||
     url.hostname.includes('basemaps.cartocdn.com') ||
     url.hostname.includes('cartocdn.com')
 

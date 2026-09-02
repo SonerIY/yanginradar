@@ -115,13 +115,25 @@ export default function FireMap({
       attributionControl={false}
       style={{ height: '100%', width: '100%', background: '#081421' }}
     >
+      {/*
+        Esri World Dark Gray Canvas — API key gerektirmez, ücretsiz.
+        (CARTO Dark Matter 2026'da ücretsiz raster tile'lar için API key
+        zorunlu kıldı ve key'siz isteklere "API KEY REQUIRED" watermark
+        basmaya başladı.)
+        Base = zemin/ülke dolgusu, Reference = şehir/yol etiketleri.
+      */}
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        subdomains={['a', 'b', 'c', 'd']}
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        attribution='Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        maxZoom={16}
+      />
+      <TileLayer
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+        maxZoom={16}
+        opacity={0.9}
       />
 
-      {/* OSM + CARTO attribution zorunlu — sadece "Leaflet" prefix kaldırıldı */}
+      {/* Esri + OSM attribution zorunlu — sadece "Leaflet" prefix kaldırıldı */}
       <AttributionControl position="bottomright" prefix={false} />
 
       <MapLegend />

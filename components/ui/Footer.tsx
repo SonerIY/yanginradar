@@ -58,12 +58,12 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://carto.com/attributions"
+                href="https://www.esri.com/en-us/legal/terms/data-attributions"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#a3a09a] hover:text-[#f4f2ec]"
               >
-                CARTO (harita) ↗
+                Esri (harita) ↗
               </a>
             </li>
           </ul>

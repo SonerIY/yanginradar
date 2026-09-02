@@ -38,7 +38,7 @@ export default function AboutPage() {
               <strong className="text-[#f4f2ec]">Hava durumu:</strong> Open-Meteo — ücretsiz, açık kaynak hava modeli (GFS/ICON)
             </li>
             <li>
-              <strong className="text-[#f4f2ec]">Harita altlığı:</strong> CARTO Dark Matter (© OpenStreetMap katkıcıları)
+              <strong className="text-[#f4f2ec]">Harita altlığı:</strong> Esri World Dark Gray Canvas (© Esri, © OpenStreetMap katkıcıları)
             </li>
           </ul>
         </section>
