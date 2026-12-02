@@ -8,6 +8,8 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Dashboard'dan eklenen düz değişkenler deploy'da silinmesin.
+  "keep_vars": true,
   "observability": {
     "enabled": true
   },

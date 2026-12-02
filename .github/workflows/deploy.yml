@@ -1,0 +1,42 @@
+name: Deploy
+
+# main'e her push'ta (ör. onaylanan günlük rehber yazısı) siteyi Cloudflare'e yükler.
+# Gerekli GitHub secret'ları: CLOUDFLARE_API_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Build sırasında sayfalar (ISR) Supabase'den ön-render edilir.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # Aşağıdakiler zaten tarayıcıya giden herkese açık değerlerdir (gizli değil).
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFlZ3J0Y3R6dnF6Y2NtYXpyZ2huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NTkxNjEsImV4cCI6MjA5NTEzNTE2MX0.OMf8U6zBG-kh4gq63_-iaqs_alq3e27_BK8eIVr-CeY'
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: 'BLUiEPRregYGYl6_nvHRf5fURYeMPudDmGxFH03aMUYc_b34iwn1SRDoxjnUfOYDUwKcOD0hbor74Jzom5ShLeo'
+      NEXT_PUBLIC_ADSENSE_CLIENT: 'ca-pub-7592146653117120'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tip kontrolü
+        run: npx tsc --noEmit
+
+      - name: Build + deploy
+        run: npm run deploy

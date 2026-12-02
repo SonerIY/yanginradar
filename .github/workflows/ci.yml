@@ -1,0 +1,37 @@
+name: Kontrol
+
+# Pull request'lerde (ör. günlük rehber taslağı) tip kontrolü + tam build.
+# Yeşil tik = yazı siteyi bozmuyor, merge edilebilir.
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFlZ3J0Y3R6dnF6Y2NtYXpyZ2huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NTkxNjEsImV4cCI6MjA5NTEzNTE2MX0.OMf8U6zBG-kh4gq63_-iaqs_alq3e27_BK8eIVr-CeY'
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: 'BLUiEPRregYGYl6_nvHRf5fURYeMPudDmGxFH03aMUYc_b34iwn1SRDoxjnUfOYDUwKcOD0hbor74Jzom5ShLeo'
+      NEXT_PUBLIC_ADSENSE_CLIENT: 'ca-pub-7592146653117120'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Rehber yazılarını doğrula
+        run: node scripts/check-rehber.mjs
+
+      - name: Tip kontrolü
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
