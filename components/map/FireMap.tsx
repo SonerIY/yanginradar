@@ -232,8 +232,8 @@ export default function FireMap({
                   </a>
                   {category === 'industrial' && (
                     <div style={{ marginTop: 6, fontSize: 10, color: '#888', lineHeight: 1.3 }}>
-                      Düşük FRP değeri (&lt;5 MW) genelde anız yakma veya
-                      endüstriyel ısı kaynağına işaret eder.
+                      Düşük FRP; anız yakma, sanayi tesisi ya da yeni başlamış
+                      küçük bir yangın olabilir. Duman görüyorsanız 112/177&apos;yi arayın.
                     </div>
                   )}
                 </div>

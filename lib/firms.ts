@@ -1,26 +1,48 @@
 import Papa from 'papaparse'
-import { IL_LIST } from '@/lib/il-data'
 import type { FirePoint } from '@/types'
 
 const FIRMS_BASE = 'https://firms.modaps.eosdis.nasa.gov/api/area/csv'
-const DATASET = 'VIIRS_SNPP_NRT'
+// Suomi NPP (VIIRS_SNPP_NRT) verisi 2 Kasım 2026'da kesildi. Aynı VIIRS
+// sensörünü taşıyan NOAA-21 ve NOAA-20 kullanılıyor; ikisi farklı saatlerde
+// geçtiği için tespitler birbirini tamamlar (aynı satır iki kez gelmez,
+// tekil anahtar lat+lon+acq_date+acq_time).
+const DATASETS = ['VIIRS_NOAA21_NRT', 'VIIRS_NOAA20_NRT']
 // Türkiye bounding box: west,south,east,north
 const TURKEY_BBOX = '26,36,45,42'
 
+async function fetchDataset(key: string, dataset: string, days: number): Promise<string> {
+  const url = `${FIRMS_BASE}/${key}/${dataset}/${TURKEY_BBOX}/${days}`
+  const res = await fetch(url, { cache: 'no-store' })
+  if (!res.ok) {
+    const body = await res.text().catch(() => '(no body)')
+    throw new Error(
+      `FIRMS ${dataset} request failed: ${res.status} ${res.statusText} — ${body.slice(0, 300)}`,
+    )
+  }
+  return res.text()
+}
+
+/**
+ * Tüm veri setlerini çekip tek CSV'de birleştirir. Bir uydu hata verirse
+ * diğerinin verisiyle devam edilir; hepsi hata verirse hata fırlatılır.
+ */
 export async function fetchFirmsData(days = 1): Promise<string> {
   const key = process.env.FIRMS_MAP_KEY
   if (!key) throw new Error('FIRMS_MAP_KEY env var missing')
 
-  const url = `${FIRMS_BASE}/${key}/${DATASET}/${TURKEY_BBOX}/${days}`
-  const res = await fetch(url, { cache: 'no-store' })
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '(no body)')
-    throw new Error(
-      `FIRMS request failed: ${res.status} ${res.statusText} — ${body.slice(0, 300)}`,
-    )
+  const results = await Promise.allSettled(DATASETS.map((ds) => fetchDataset(key, ds, days)))
+  const csvs = results
+    .filter((r): r is PromiseFulfilledResult<string> => r.status === 'fulfilled')
+    .map((r) => r.value.trim())
+    .filter(Boolean)
+  if (csvs.length === 0) {
+    const first = results.find((r): r is PromiseRejectedResult => r.status === 'rejected')
+    throw first?.reason ?? new Error('FIRMS: veri alınamadı')
   }
-  return res.text()
+  // Başlık satırı yalnız ilk CSV'de kalsın (VIIRS veri setlerinin sütunları aynı).
+  return [csvs[0], ...csvs.slice(1).map((c) => c.split('\n').slice(1).join('\n'))]
+    .filter(Boolean)
+    .join('\n')
 }
 
 interface FirmsCsvRow {
@@ -77,22 +99,10 @@ export function parseFirmsCsv(csvText: string): FirePoint[] {
   return points
 }
 
-export function haversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 6371
-  const dLat = ((lat2 - lat1) * Math.PI) / 180
-  const dLon = ((lon2 - lon1) * Math.PI) / 180
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) ** 2
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-}
-
 /**
- * FRP (Fire Radiative Power, MW) değerine göre yangın büyüklüğü kategorisi.
- * NASA FIRMS bir termal anomali sistemidir; düşük FRP genelde anız/endüstri,
- * yüksek FRP gerçek orman yangını sinyalidir.
+ * FRP (Fire Radiative Power, MW) değerine göre görsel yoğunluk kategorisi.
+ * Eşikler NASA tanımı değil, haritada okunabilirlik için seçilmiş değerlerdir.
+ * Düşük FRP zararsız demek değildir: yeni başlamış bir yangın da düşük görünebilir.
  */
 export type FireMagnitude = 'industrial' | 'small' | 'medium' | 'large' | 'major'
 
@@ -107,7 +117,7 @@ export function frpCategory(frp: number | undefined | null): FireMagnitude {
 
 export function frpLabel(frp: number | undefined | null): string {
   switch (frpCategory(frp)) {
-    case 'industrial': return 'Düşük yoğunluk · anız/endüstriyel olabilir'
+    case 'industrial': return 'Düşük yoğunluk · küçük yangın, anız ya da sanayi kaynağı'
     case 'small':      return 'Küçük yangın'
     case 'medium':     return 'Orta yangın'
     case 'large':      return 'Büyük yangın'
@@ -175,31 +185,4 @@ export function formatSatellite(raw: string | undefined): string {
     default:
       return `VIIRS · ${raw}`
   }
-}
-
-export function reverseGeocode(
-  lat: number,
-  lon: number,
-): { slug: string; name: string } | null {
-  let bestSlug: string | null = null
-  let bestName: string | null = null
-  let bestDist = Infinity
-
-  for (const il of IL_LIST) {
-    const d = haversine(lat, lon, il.lat, il.lon)
-    if (d < bestDist) {
-      bestDist = d
-      bestSlug = il.slug
-      bestName = il.name
-    }
-  }
-
-  if (!bestSlug || !bestName) return null
-  // Türkiye il merkezinden en uzak Türk toprağı ~120km (Iğdır kuzey kıyısı,
-  // Antalya kıyı şeridi, Hatay güney kıyısı). 130km eşiği komşu ülke
-  // tespitlerini (Erbil/Tabriz/Mosul/Aleppo vb.) Türkiye'ye yazmaktan
-  // korur. Türkiye dışı noktalar reverse geocode'da null döner ve cron
-  // tarafından upsert edilmez.
-  if (bestDist > 130) return null
-  return { slug: bestSlug, name: bestName }
 }

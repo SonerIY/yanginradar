@@ -88,6 +88,25 @@ export function getIlBySlug(slug: string): IlData | undefined {
   return IL_LIST.find((il) => il.slug === slug)
 }
 
+// İl sınırları GeoJSON'undaki adlar bizim slug'larımızdan farklı olabiliyor.
+const GEO_NAME_OVERRIDES: Record<string, string> = {
+  Afyon: 'afyonkarahisar',
+}
+
+/** GeoJSON'daki il adını (ör. "Kahramanmaraş", "Afyon") bizim slug'a çevirir. */
+export function geoNameToSlug(name: string): string {
+  if (GEO_NAME_OVERRIDES[name]) return GEO_NAME_OVERRIDES[name]
+  return name
+    .toLocaleLowerCase('tr')
+    .replace(/ı/g, 'i')
+    .replace(/ş/g, 's')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/\s+/g, '')
+}
+
 function haversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371
   const dLat = ((lat2 - lat1) * Math.PI) / 180

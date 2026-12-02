@@ -32,7 +32,7 @@ export default function AboutPage() {
           <h2 className="text-lg font-bold text-[#EF9F27] mb-2">Veriler nereden geliyor?</h2>
           <ul className="text-[#a3a09a] space-y-2 list-disc pl-5">
             <li>
-              <strong className="text-[#f4f2ec]">Yangın noktaları:</strong> NASA FIRMS (Fire Information for Resource Management System) — VIIRS_SNPP_NRT uydu verisi
+              <strong className="text-[#f4f2ec]">Yangın noktaları:</strong> NASA FIRMS (Fire Information for Resource Management System) — NOAA-21 ve NOAA-20 uydularındaki VIIRS sensörünün yaklaşık gerçek zamanlı verisi
             </li>
             <li>
               <strong className="text-[#f4f2ec]">Hava durumu:</strong> Open-Meteo — ücretsiz, açık kaynak hava modeli (GFS/ICON)
@@ -46,8 +46,9 @@ export default function AboutPage() {
         <section className="mb-6">
           <h2 className="text-lg font-bold text-[#EF9F27] mb-2">Ne sıklıkta güncellenir?</h2>
           <p className="text-[#a3a09a]">
-            NASA FIRMS verisi her 3 saatte bir otomatik çekilir ve veritabanına işlenir.
-            Hava durumu verisi sayfa yenilendiğinde Open-Meteo&apos;dan canlı alınır (10 dakika cache).
+            NASA FIRMS verisi ve il bazlı hava durumu (Open-Meteo) her 3 saatte bir otomatik
+            çekilir ve veritabanına işlenir. Uyduların Türkiye üzerinden geçiş saatlerine bağlı
+            olarak bir yangının haritada görünmesi birkaç saat sürebilir.
           </p>
         </section>
 

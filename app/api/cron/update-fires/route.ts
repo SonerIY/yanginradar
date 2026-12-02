@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase'
-import { fetchFirmsData, parseFirmsCsv, reverseGeocode } from '@/lib/firms'
+import { fetchFirmsData, parseFirmsCsv } from '@/lib/firms'
+import { findIlForPoint } from '@/lib/geo'
 import { IL_LIST } from '@/lib/il-data'
 import { fetchBulkCurrentWeather } from '@/lib/weather'
 import { riskFromWeather } from '@/lib/risk'
@@ -32,21 +33,25 @@ async function handle(request: Request) {
     // Düşük güvenli noktaları at
     const filtered = allPoints.filter((p) => p.confidence === 'n' || p.confidence === 'h')
 
-    // İl reverse geocode
-    const enriched = filtered.map((p) => {
-      const geo = reverseGeocode(p.lat, p.lon)
-      return {
-        lat: p.lat,
-        lon: p.lon,
-        brightness: p.brightness,
-        confidence: p.confidence,
-        acq_date: p.acq_date,
-        acq_time: p.acq_time,
-        satellite: p.satellite,
-        frp: p.frp,
-        il_slug: geo?.slug ?? null,
-        il_name: geo?.name ?? null,
-      }
+    // İl sınırı eşleştirmesi; Türkiye sınırları dışındaki noktalar
+    // (bbox Irak/Suriye/İran/Yunanistan'ın bir kısmını da kapsıyor) kaydedilmez.
+    const enriched = filtered.flatMap((p) => {
+      const il = findIlForPoint(p.lat, p.lon)
+      if (!il) return []
+      return [
+        {
+          lat: p.lat,
+          lon: p.lon,
+          brightness: p.brightness,
+          confidence: p.confidence,
+          acq_date: p.acq_date,
+          acq_time: p.acq_time,
+          satellite: p.satellite,
+          frp: p.frp,
+          il_slug: il.slug,
+          il_name: il.name,
+        },
+      ]
     })
 
     const supabase = createServerSupabaseClient()
@@ -195,6 +200,7 @@ async function handle(request: Request) {
       ok: true,
       fetched: allPoints.length,
       filtered: filtered.length,
+      inTurkey: enriched.length,
       upserted: upsertedCount,
       pushSent,
       pushPruned,

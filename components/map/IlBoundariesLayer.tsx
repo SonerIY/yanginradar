@@ -6,6 +6,7 @@ import L, { type LeafletMouseEvent, type Layer } from 'leaflet'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { useRouter } from 'next/navigation'
 import { riskColor, riskLabel } from '@/lib/risk'
+import { geoNameToSlug } from '@/lib/il-data'
 
 export interface IlSummary {
   slug: string
@@ -25,27 +26,6 @@ interface FeatureProps {
 
 interface Props {
   ilStats: Record<string, IlSummary>
-}
-
-const NAME_TO_SLUG_OVERRIDES: Record<string, string> = {
-  Afyon: 'afyonkarahisar',
-}
-
-function turkishNormalize(s: string): string {
-  return s
-    .toLocaleLowerCase('tr')
-    .replace(/ı/g, 'i')
-    .replace(/ş/g, 's')
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/\s+/g, '')
-}
-
-function geoNameToSlug(name: string): string {
-  if (NAME_TO_SLUG_OVERRIDES[name]) return NAME_TO_SLUG_OVERRIDES[name]
-  return turkishNormalize(name)
 }
 
 function tooltipBody(s: IlSummary | undefined, fallbackName: string): string {

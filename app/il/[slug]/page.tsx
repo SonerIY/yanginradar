@@ -322,7 +322,7 @@ export default async function IlPage({
             {il.name} için yangın takibi nasıl yapılır?
           </h2>
           <p className="text-[#a3a09a]">
-            YangınRadar, {il.name} ilindeki aktif orman yangınlarını NASA&apos;nın <strong className="text-[#f4f2ec]">VIIRS uydusu (Suomi NPP)</strong> üzerinden gelen yaklaşık gerçek-zamanlı ısı verisi ile her 3 saatte bir günceller. Yukarıdaki harita
+            YangınRadar, {il.name} ilindeki aktif orman yangınlarını NASA&apos;nın <strong className="text-[#f4f2ec]">VIIRS sensörlü NOAA-20 ve NOAA-21 uyduları</strong> üzerinden gelen yaklaşık gerçek-zamanlı ısı verisi ile her 3 saatte bir günceller. Yukarıdaki harita
             ve tablo, son 7 günde {il.name} bölgesinde tespit edilen ısı kaynaklarını gösterir.
             Yüksek güvenli (kırmızı) tespitler genellikle gerçek bir orman yangınına işaret eder;
             orta güvenli (turuncu) tespitler ise endüstriyel ısı kaynakları, anız yangınları veya

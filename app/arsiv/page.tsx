@@ -230,8 +230,9 @@ export default async function ArchivePage() {
         <section className="text-sm leading-relaxed mb-6">
           <h2 className="text-lg font-bold text-[#f4f2ec] mb-3">Bu arşiv hakkında</h2>
           <p className="text-[#a3a09a]">
-            YangınRadar arşivi, NASA&apos;nın VIIRS (Suomi NPP) uydusundan elde edilen
-            yaklaşık gerçek-zamanlı yangın tespit verilerine dayanır. Her tespit, uydunun
+            YangınRadar arşivi, NASA&apos;nın VIIRS sensörlü uydularından (Kasım 2026&apos;ya kadar
+            Suomi NPP, sonrasında NOAA-20 ve NOAA-21) elde edilen yaklaşık gerçek-zamanlı
+            yangın tespit verilerine dayanır. Her tespit, uydunun
             geçtiği anda saptadığı bir ısı kaynağıdır; yüksek güvenli (h) tespitler
             genellikle gerçek bir orman yangınına işaret eder, orta güvenli (n) tespitler
             ise küçük yangınlar, anız ya da endüstriyel ısı kaynakları olabilir.
