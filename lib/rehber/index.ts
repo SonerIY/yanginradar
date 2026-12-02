@@ -1,0 +1,55 @@
+import type { RehberKategori, RehberYazi } from './types'
+import { yanginHazirlikCantasi } from './yazilar/yangin-hazirlik-cantasi'
+import { eviYanginaHazirlamak } from './yazilar/evi-yangina-hazirlamak'
+import { yanginGorunceNeYapmali } from './yazilar/yangin-gorunce-ne-yapmali'
+import { uyduYanginTespiti } from './yazilar/uydu-yangin-tespiti'
+
+export type { RehberKategori, RehberYazi } from './types'
+
+// Yeni yazı eklemek için: lib/rehber/yazilar/ altına dosya ekle, buraya import et.
+// Sayfa, sitemap ve rehber listesi otomatik güncellenir.
+const TUM_YAZILAR: RehberYazi[] = [
+  yanginHazirlikCantasi,
+  eviYanginaHazirlamak,
+  yanginGorunceNeYapmali,
+  uyduYanginTespiti,
+]
+
+/** Yeniden eskiye sıralı yazılar. */
+export const REHBER_YAZILARI: RehberYazi[] = [...TUM_YAZILAR].sort((a, b) =>
+  (b.updatedAt ?? b.publishedAt).localeCompare(a.updatedAt ?? a.publishedAt),
+)
+
+export const KATEGORILER: { id: RehberKategori; ad: string; aciklama: string }[] = [
+  {
+    id: 'hazirlik',
+    ad: 'Hazırlık ve Korunma',
+    aciklama: 'Yangın sezonu gelmeden evinizi, ailenizi ve tahliye planınızı hazırlayın.',
+  },
+  {
+    id: 'yangin-aninda',
+    ad: 'Yangın Anında',
+    aciklama: 'İhbar, tahliye ve mahsur kalma durumlarında ne yapmanız gerektiği.',
+  },
+  {
+    id: 'bilgi',
+    ad: 'Bilim ve Veri',
+    aciklama: 'Uydu verisi, yangın davranışı ve haritadaki bilgileri doğru okumak.',
+  },
+]
+
+export function getYazi(slug: string): RehberYazi | undefined {
+  return TUM_YAZILAR.find((y) => y.slug === slug)
+}
+
+export function kategoriAdi(id: RehberKategori): string {
+  return KATEGORILER.find((k) => k.id === id)?.ad ?? id
+}
+
+/** Aynı kategoriden önce, sonra diğerlerinden en fazla `n` yazı. */
+export function ilgiliYazilar(yazi: RehberYazi, n = 3): RehberYazi[] {
+  const digerleri = REHBER_YAZILARI.filter((y) => y.slug !== yazi.slug)
+  const ayni = digerleri.filter((y) => y.category === yazi.category)
+  const farkli = digerleri.filter((y) => y.category !== yazi.category)
+  return [...ayni, ...farkli].slice(0, n)
+}

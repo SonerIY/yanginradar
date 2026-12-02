@@ -16,6 +16,7 @@ export default function Footer() {
           <div className="text-[11px] uppercase font-extrabold text-[#a3a09a] mb-2">Site</div>
           <ul className="space-y-1">
             <li><Link href="/" className="text-[#f4f2ec] hover:text-[#EF9F27]">Harita</Link></li>
+            <li><Link href="/rehber" className="text-[#f4f2ec] hover:text-[#EF9F27]">Rehber</Link></li>
             <li><Link href="/istatistikler" className="text-[#f4f2ec] hover:text-[#EF9F27]">İstatistikler</Link></li>
             <li><Link href="/arsiv" className="text-[#f4f2ec] hover:text-[#EF9F27]">Arşiv</Link></li>
             <li><Link href="/hakkinda" className="text-[#f4f2ec] hover:text-[#EF9F27]">Hakkında</Link></li>

@@ -374,6 +374,95 @@
   color: #EF9F27 !important;
 }
 
+/* Rehber yazıları — Markdown'dan üretilen HTML'in tipografisi */
+.rehber-prose {
+  color: #d6d3cc;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.rehber-prose > * + * {
+  margin-top: 1.1em;
+}
+.rehber-prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #f4f2ec;
+}
+.rehber-prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #EF9F27;
+}
+.rehber-prose h2 + *,
+.rehber-prose h3 + * {
+  margin-top: 0.6em;
+}
+.rehber-prose strong {
+  color: #f4f2ec;
+  font-weight: 700;
+}
+.rehber-prose a {
+  color: #EF9F27;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rehber-prose a:hover {
+  color: #f5b04a;
+}
+.rehber-prose ul,
+.rehber-prose ol {
+  padding-left: 1.4em;
+}
+.rehber-prose ul {
+  list-style: disc;
+}
+.rehber-prose ol {
+  list-style: decimal;
+}
+.rehber-prose li + li {
+  margin-top: 0.45em;
+}
+.rehber-prose li::marker {
+  color: #EF9F27;
+}
+/* GFM görev listesi ("- [ ]") — işaret kutusu olan maddelerde madde imi gösterme */
+.rehber-prose li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+.rehber-prose input[type='checkbox'] {
+  accent-color: #30c7a4;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+
+/* Kontrol listesini yazdırırken yalnız listeyi, açık zeminde göster */
+@media print {
+  body.yazdir-kontrol-listesi * {
+    visibility: hidden;
+  }
+  body.yazdir-kontrol-listesi .kontrol-listesi-yazdir,
+  body.yazdir-kontrol-listesi .kontrol-listesi-yazdir * {
+    visibility: visible;
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+  }
+  body.yazdir-kontrol-listesi .kontrol-listesi-yazdir {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+  }
+  body.yazdir-kontrol-listesi .kontrol-listesi-butonlar {
+    display: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { IL_LIST } from '@/lib/il-data'
-
-const SITE_URL = 'https://yanginradar.com'
+import { REHBER_YAZILARI } from '@/lib/rehber'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
@@ -52,5 +52,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...ilRoutes]
+  // Rehber yazılarında gerçek yayın/güncelleme tarihi kullanılır; her build'de
+  // "değişti" görünmesinler.
+  const rehberRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/rehber`,
+      lastModified: REHBER_YAZILARI[0]?.updatedAt ?? REHBER_YAZILARI[0]?.publishedAt ?? now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...REHBER_YAZILARI.map((y) => ({
+      url: `${SITE_URL}/rehber/${y.slug}`,
+      lastModified: y.updatedAt ?? y.publishedAt,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ]
+
+  return [...staticRoutes, ...rehberRoutes, ...ilRoutes]
 }

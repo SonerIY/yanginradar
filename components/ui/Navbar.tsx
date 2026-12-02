@@ -36,6 +36,12 @@ export default function Navbar({ updatedAt }: Props) {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
+            href="/rehber"
+            className="text-xs sm:text-sm font-bold text-[#a3a09a] hover:text-[#f4f2ec]"
+          >
+            Rehber
+          </Link>
+          <Link
             href="/istatistikler"
             className="text-xs sm:text-sm font-bold text-[#a3a09a] hover:text-[#f4f2ec]"
           >
@@ -47,9 +53,10 @@ export default function Navbar({ updatedAt }: Props) {
           >
             Arşiv
           </Link>
+          {/* Mobilde yer açmak için gizli; footer'da her zaman var */}
           <Link
             href="/hakkinda"
-            className="text-xs sm:text-sm font-bold text-[#a3a09a] hover:text-[#f4f2ec]"
+            className="text-xs sm:text-sm font-bold text-[#a3a09a] hover:text-[#f4f2ec] hidden sm:inline"
           >
             Hakkında
           </Link>
