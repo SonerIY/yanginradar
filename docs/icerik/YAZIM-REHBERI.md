@@ -10,7 +10,8 @@ politikalarına takılır. Az ama doğru, kaynaklı ve gerçekten işe yarar yaz
 
 ## 0. Bekleyen PR'ları düzelt
 
-1. `gh pr list --state open --search "head:icerik/"` ile açık içerik PR'larını listele.
+1. `gh pr list --state open --search "head:icerik/"` ile açık içerik PR'larını listele
+   (`gh` yoksa: `node scripts/pr-ac.mjs list`).
 2. Çakışan (mergeable değil) PR varsa: dalı güncel main'e rebase et. Çakışma neredeyse
    her zaman `lib/rehber/index.ts` içindedir; her iki tarafın import ve liste satırlarını
    da koru. `node scripts/check-rehber.mjs && npx tsc --noEmit` geçtikten sonra
@@ -99,4 +100,6 @@ tekrarlar, kaynakta olmayan iddia.
   - **Çıkarılan / doğrulanamayan iddialar:** varsa liste, yoksa "Yok".
   - **Kelime sayısı.**
   - Son satır: "Onaylamak için Merge'e basın; site birkaç dakika içinde otomatik güncellenir."
+- `gh` yoksa PR'ı şöyle aç: açıklamayı bir dosyaya yaz, sonra
+  `node scripts/pr-ac.mjs create icerik/<slug> "Rehber: <başlık>" <dosya>`.
 - PR'ı merge etme, main'e push etme, başka dosyaya dokunma.
