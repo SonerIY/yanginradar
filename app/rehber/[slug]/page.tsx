@@ -9,8 +9,9 @@ import { REHBER_YAZILARI, getYazi, ilgiliYazilar, kategoriAdi } from '@/lib/rehb
 import { formatTarih, readingMinutes, renderMarkdown } from '@/lib/rehber/render'
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from '@/lib/site'
 
-// Yalnız tanımlı yazılar üretilir; bilinmeyen slug 404 döner.
-export const dynamicParams = false
+// Not: dynamicParams = false kullanılmıyor. OpenNext (Cloudflare) incremental
+// cache olmadan ön-render HTML'i sunamıyor; false iken tüm yazılar 404 dönüyordu.
+// Bilinmeyen slug sayfa içinde notFound() ile 404 olur.
 
 export function generateStaticParams() {
   return REHBER_YAZILARI.map((y) => ({ slug: y.slug }))
