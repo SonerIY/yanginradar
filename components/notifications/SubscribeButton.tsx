@@ -28,6 +28,9 @@ export default function SubscribeButton({
 }) {
   const [status, setStatus] = useState<Status>('loading')
   const [busy, setBusy] = useState(false)
+  // Kullanıcıya gösterilecek açıklama (hata ya da yönlendirme). Daha önce hatalar
+  // yalnız console'a yazılıyordu; butona basınca "hiçbir şey olmuyor" gibi görünüyordu.
+  const [message, setMessage] = useState<string | null>(null)
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
 
   useEffect(() => {
@@ -55,18 +58,49 @@ export default function SubscribeButton({
   }, [publicKey])
 
   async function ensureSWRegistration(): Promise<ServiceWorkerRegistration> {
-    const existing = await navigator.serviceWorker.getRegistration('/sw.js')
-    if (existing) return existing
-    return navigator.serviceWorker.register('/sw.js', { scope: '/' })
+    const existing = await navigator.serviceWorker.getRegistration('/')
+    if (!existing) await navigator.serviceWorker.register('/sw.js', { scope: '/' })
+    // Yeni kurulan service worker henüz "active" değilken subscribe() hata verir;
+    // ready, aktif olana kadar bekler. Takılırsa 10 sn sonra vazgeç.
+    return Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('sw-timeout')), 10_000),
+      ),
+    ])
+  }
+
+  function hataMesaji(err: unknown): string {
+    const name = err instanceof Error ? err.name : ''
+    const msg = err instanceof Error ? err.message : String(err)
+    if (msg === 'sw-timeout')
+      return 'Bildirim servisi başlatılamadı. Sayfayı yenileyip tekrar deneyin.'
+    if (msg.startsWith('api:'))
+      return 'Abonelik kaydedilemedi (sunucu hatası). Birazdan tekrar deneyin.'
+    if (name === 'NotAllowedError')
+      return 'Tarayıcı bildirim iznini engelledi. Adres çubuğundaki kilit/zil simgesinden bildirimlere izin verin.'
+    if (name === 'AbortError' || /push service/i.test(msg))
+      return 'Tarayıcının bildirim servisine ulaşılamadı. Brave kullanıyorsanız Ayarlar → Gizlilik → "Push mesajlaşma için Google hizmetlerini kullan" seçeneğini açın; gizli sekmede bildirim çalışmaz.'
+    return `Abonelik başarısız: ${name || 'hata'}${msg ? ` (${msg})` : ''}`
   }
 
   async function handleSubscribe() {
     if (!publicKey) return
     setBusy(true)
+    setMessage(null)
     try {
       const perm = await Notification.requestPermission()
       if (perm !== 'granted') {
-        setStatus(perm === 'denied' ? 'denied' : 'idle')
+        if (perm === 'denied') {
+          setStatus('denied')
+        } else {
+          // Pencere kapatıldı ya da tarayıcı izin isteğini sessizce engelledi
+          // (Chrome "sessiz bildirim" modu adres çubuğunda küçük bir zil gösterir).
+          setStatus('idle')
+          setMessage(
+            'İzin penceresi görünmediyse adres çubuğundaki zil ya da kilit simgesine tıklayıp bildirimlere izin verin, sonra tekrar basın.',
+          )
+        }
         return
       }
       const reg = await ensureSWRegistration()
@@ -85,11 +119,17 @@ export default function SubscribeButton({
           il_name: ilName,
         }),
       })
-      if (!res.ok) throw new Error('API hata')
+      if (!res.ok) throw new Error(`api:${res.status}`)
       setStatus('subscribed')
+      setMessage(
+        ilName
+          ? `Tamam. ${ilName} ilinde yeni yüksek güvenli yangın tespit edilince bildirim alacaksınız.`
+          : 'Tamam. Türkiye genelinde yeni yüksek güvenli yangın tespit edilince bildirim alacaksınız.',
+      )
     } catch (err) {
       console.error(err)
       setStatus('idle')
+      setMessage(hataMesaji(err))
     } finally {
       setBusy(false)
     }
@@ -110,14 +150,17 @@ export default function SubscribeButton({
         })
       }
       setStatus('idle')
+      setMessage('Abonelik iptal edildi.')
     } catch (err) {
       console.error(err)
+      setMessage('İptal sırasında hata oluştu. Tarayıcı ayarlarından bildirimi kapatabilirsiniz.')
     } finally {
       setBusy(false)
     }
   }
 
   // Görsel state mapping
+  function renderButton() {
   const base =
     'w-full min-h-11 rounded-lg font-extrabold transition border'
 
@@ -185,5 +228,27 @@ export default function SubscribeButton({
           ? 'Yükleniyor…'
           : '🔔 Yangın bildirimlerine abone ol'}
     </button>
+  )
+  }
+
+  // 'unsupported' yalnız tarayıcıda (effect içinde) atanır, navigator burada güvenli.
+  // Durum için kalıcı açıklama; işlem sonucu mesajı (message) varsa o öncelikli.
+  const ipucu =
+    message ??
+    (status === 'unsupported' && /iPad|iPhone|iPod/.test(navigator.userAgent)
+      ? "iPhone/iPad'de bildirim için önce Safari'de Paylaş → Ana Ekrana Ekle ile siteyi ekleyin, sonra ana ekrandaki simgeden açın."
+      : status === 'denied'
+        ? 'Bildirim izni bu site için kapalı. Adres çubuğundaki kilit simgesi → Site ayarları → Bildirimler → İzin ver, sonra sayfayı yenileyin.'
+        : null)
+
+  return (
+    <div>
+      {renderButton()}
+      {ipucu && (
+        <p role="status" className="mt-2 text-[11px] leading-snug text-[#a3a09a]">
+          {ipucu}
+        </p>
+      )}
+    </div>
   )
 }

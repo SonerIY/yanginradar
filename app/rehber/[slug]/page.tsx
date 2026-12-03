@@ -24,7 +24,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const yazi = getYazi(slug)
-  if (!yazi) return { title: 'Bulunamadı | YangınRadar' }
+  // OpenNext'te notFound() HTTP 200 döndürüyor (yumuşak 404); en azından indekslenmesin.
+  if (!yazi) return { title: 'Bulunamadı | YangınRadar', robots: { index: false, follow: true } }
   const url = `${SITE_URL}/rehber/${yazi.slug}`
   return {
     title: `${yazi.title} | YangınRadar`,

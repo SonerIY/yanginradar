@@ -30,7 +30,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const il = getIlBySlug(slug)
-  if (!il) return { title: 'Bulunamadı | YangınRadar' }
+  // OpenNext'te notFound() HTTP 200 döndürüyor (yumuşak 404); en azından indekslenmesin.
+  if (!il) return { title: 'Bulunamadı | YangınRadar', robots: { index: false, follow: true } }
 
   const title = `${il.name} Orman Yangını Takibi (Canlı) | YangınRadar`
   const description = `${il.name} ilindeki aktif orman yangınlarını NASA uydu verisiyle anlık takip edin. Son 7 günün yangın istatistikleri, hava durumu ve risk skoru.`
