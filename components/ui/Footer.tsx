@@ -19,7 +19,10 @@ export default function Footer() {
             <li><Link href="/rehber" className="text-[#f4f2ec] hover:text-[#EF9F27]">Rehber</Link></li>
             <li><Link href="/istatistikler" className="text-[#f4f2ec] hover:text-[#EF9F27]">İstatistikler</Link></li>
             <li><Link href="/arsiv" className="text-[#f4f2ec] hover:text-[#EF9F27]">Arşiv</Link></li>
+            <li><Link href="/sozluk" className="text-[#f4f2ec] hover:text-[#EF9F27]">Yangın Sözlüğü</Link></li>
+            <li><Link href="/sss" className="text-[#f4f2ec] hover:text-[#EF9F27]">Sık Sorulan Sorular</Link></li>
             <li><Link href="/hakkinda" className="text-[#f4f2ec] hover:text-[#EF9F27]">Hakkında</Link></li>
+            <li><Link href="/iletisim" className="text-[#f4f2ec] hover:text-[#EF9F27]">İletişim</Link></li>
             <li><Link href="/gizlilik" className="text-[#f4f2ec] hover:text-[#EF9F27]">Gizlilik Politikası</Link></li>
             <li><Link href="/cerezler" className="text-[#f4f2ec] hover:text-[#EF9F27]">Çerez Politikası</Link></li>
           </ul>
