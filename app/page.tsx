@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import Navbar from '@/components/ui/Navbar'
 import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import HomeContent, { HomeContentSkeleton } from '@/components/HomeContent'
+import HomeRehber from '@/components/HomeRehber'
 
 export const revalidate = 600
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Suspense fallback={<HomeContentSkeleton />}>
         <HomeContent />
       </Suspense>
+      <HomeRehber />
     </main>
   )
 }
