@@ -6,6 +6,7 @@ import Last30DaysChart from '@/components/charts/Last30DaysChart'
 import NewsList from '@/components/news/NewsList'
 import AdInArticle from '@/components/ads/AdInArticle'
 import { createServerSupabaseClient } from '@/lib/supabase'
+import { tumSatirlar } from '@/lib/sayfali-sorgu'
 import { getRecentArchivedNews } from '@/lib/news-server'
 
 export const revalidate = 600
@@ -55,14 +56,15 @@ async function fetchStats(): Promise<AggregateStats> {
       .toISOString()
       .slice(0, 10)
 
-    const { data } = await supabase
-      .from('fires')
-      .select('acq_date, il_slug, il_name, confidence')
-      .gte('acq_date', thirtyDaysAgo)
-      .in('confidence', ['h', 'n'])
-      .limit(50000)
-
-    const rows = (data ?? []) as FireRow[]
+    const rows = await tumSatirlar<FireRow>((from, to) =>
+      supabase
+        .from('fires')
+        .select('acq_date, il_slug, il_name, confidence')
+        .gte('acq_date', thirtyDaysAgo)
+        .in('confidence', ['h', 'n'])
+        .order('acq_date', { ascending: true })
+        .range(from, to),
+    )
 
     // Günlük gruplama — son 30 gün için doldur (yok ise 0)
     const byDate: Record<string, number> = {}
