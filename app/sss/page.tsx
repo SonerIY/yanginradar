@@ -61,7 +61,7 @@ const BOLUMLER: { baslik: string; sorular: Soru[] }[] = [
       },
       {
         s: 'Arşiv ne kadar geriye gidiyor?',
-        c: 'YangınRadar veri tabanı Mayıs 2026’dan bu yana tespitleri saklıyor. Her il sayfasında o ilin arşiv özeti, aylara göre tespit sayıları ve en yoğun ay yer alır.',
+        c: 'YangınRadar veri tabanında NASA’nın arşivinden alınan, Ocak 2012’den bu yana Türkiye üzerindeki VIIRS uydu tespitleri bulunur. Her il sayfasında o ilin yıllara göre tespit sayıları ve bu yılın aylık dağılımı yer alır. 2025 ve 2026 için ayrıca yıl özeti sayfaları var.',
         ek: (
           <>
             Tüm geçmiş için{' '}

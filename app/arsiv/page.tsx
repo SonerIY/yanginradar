@@ -139,7 +139,8 @@ export default async function ArchivePage() {
           <p className="mt-2 text-sm text-[#a3a09a]">
             NASA FIRMS uydularıyla tespit edilen yüksek + orta güvenli ısı noktalarının
             yıllık aylık özeti. Resmî bilanço, büyük yangınlar ve 2025 karşılaştırması için{' '}
-            <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetine</Link> bakın.{' '}
+            <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026</Link> ve{' '}
+            <Link href="/orman-yanginlari-2025" className="text-[#EF9F27] underline">2025</Link> yıl özetlerine bakın.{' '}
             {stats.earliestDate && (
               <>İlk kayıt: <strong className="text-[#EF9F27]">{tr(stats.earliestDate)}</strong>.</>
             )}
@@ -247,9 +248,9 @@ export default async function ArchivePage() {
             yüksektir.
           </p>
           <p className="text-[#a3a09a] mt-2">
-            <strong className="text-[#f4f2ec]">Önemli:</strong> Bu arşiv YangınRadar
-            sisteminin {CURRENT_YEAR} yılında biriktirdiği verileri içerir. Daha eski yıllar
-            için NASA FIRMS Historical Archive&apos;e bakılabilir.
+            <strong className="text-[#f4f2ec]">Önemli:</strong> Bu sayfa {CURRENT_YEAR} yılını
+            gösterir. YangınRadar veritabanında 2012&apos;den bu yana NASA arşiv verisi bulunur; her il
+            sayfasında o ilin yıllara göre tespit sayıları yer alır.
           </p>
         </section>
       </div>

@@ -7,6 +7,8 @@ import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import AdSquare from '@/components/ads/AdSquare'
 import { IL_LIST, getIlBySlug, getNearbyIller } from '@/lib/il-data'
 import { createServerSupabaseClient } from '@/lib/supabase'
+import { tumSatirlar } from '@/lib/sayfali-sorgu'
+import ilYillik from '@/lib/data/il-yillik.json'
 import { formatSatellite } from '@/lib/firms'
 import { fetchCurrentWeather } from '@/lib/weather'
 import { riskFromWeather, riskColor, riskLabel } from '@/lib/risk'
@@ -93,35 +95,30 @@ async function fetchIlData(slug: string) {
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
+const BU_YIL = new Date().getUTCFullYear()
+
 function ayAdi(ym: string): string {
   const [y, m] = ym.split('-')
   return `${AYLAR[Number(m) - 1]} ${y}`
 }
 
-/** İlin tüm arşivinden (veri tabanının başladığı tarihten bu yana) özet: ile özgü içerik. */
-async function fetchIlArsiv(slug: string) {
+/** İlin bu yılki tespitleri (canlı). Geçmiş yıllar lib/data/il-yillik.json'dan gelir. */
+async function fetchIlArsiv(slug: string, yil: number) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null
   try {
     const supabase = createServerSupabaseClient()
-    const rows: { acq_date: string; confidence: string; frp: number | null }[] = []
-    for (let sayfa = 0; sayfa < 6; sayfa++) {
-      const { data, error } = await supabase
-        .from('fires')
-        .select('acq_date,confidence,frp')
-        .eq('il_slug', slug)
-        .in('confidence', ['h', 'n'])
-        .order('acq_date', { ascending: true })
-        .range(sayfa * 1000, sayfa * 1000 + 999)
-      if (error || !data) break
-      rows.push(...data)
-      if (data.length < 1000) break
-    }
-    const { data: ilk } = await supabase
-      .from('fires')
-      .select('acq_date')
-      .order('acq_date', { ascending: true })
-      .limit(1)
-    const baslangic = ilk?.[0]?.acq_date ?? null
+    const rows = await tumSatirlar<{ acq_date: string; confidence: string; frp: number | null }>(
+      (from, to) =>
+        supabase
+          .from('fires')
+          .select('acq_date,confidence,frp')
+          .eq('il_slug', slug)
+          .in('confidence', ['h', 'n'])
+          .gte('acq_date', `${yil}-01-01`)
+          .order('acq_date', { ascending: true })
+          .range(from, to),
+      15,
+    )
     const aylar = new Map<string, number>()
     const gunler = new Set<string>()
     let yuksek = 0
@@ -143,11 +140,22 @@ async function fetchIlArsiv(slug: string) {
       enGuclu,
       ayListesi,
       enYogun,
-      baslangic,
     }
   } catch {
     return null
   }
+}
+
+type YilOzet = { tespit: number; yuksek: number; enGuclu: number; aylar: number[] }
+/** Geçmiş yıllar (sabit dosya) + bu yıl (canlı) birleşik yıl listesi. */
+function yillikListe(slug: string, yil: number, buYil: number | null) {
+  const gecmis = (ilYillik.iller as Record<string, Record<string, YilOzet>>)[slug] ?? {}
+  const liste: { yil: number; tespit: number }[] = []
+  const ilkTarih = (ilYillik as { ilkTarih: string | null }).ilkTarih
+  const ilkYil = Number(ilkTarih?.slice(0, 4) ?? yil)
+  for (let y = ilkYil; y < yil; y++) liste.push({ yil: y, tespit: gecmis[String(y)]?.tespit ?? 0 })
+  liste.push({ yil, tespit: buYil ?? gecmis[String(yil)]?.tespit ?? 0 })
+  return liste
 }
 
 function formatTime(date: string, time: string): string {
@@ -167,7 +175,7 @@ export default async function IlPage({
   const [ilData, weather, arsiv] = await Promise.all([
     fetchIlData(il.slug),
     fetchCurrentWeather(il.lat, il.lon),
-    fetchIlArsiv(il.slug),
+    fetchIlArsiv(il.slug, BU_YIL),
   ])
 
   // News'i ilData.weekCount'a göre tetikle (aktif yangın yoksa fetch atılmaz,
@@ -377,67 +385,103 @@ export default async function IlPage({
         {/* In-article reklam — son tespit tablosundan sonra */}
         <AdInArticle />
 
-        {/* İle özgü arşiv özeti */}
-        {arsiv && arsiv.baslangic && (
-          <section className="mt-8 bg-[#262624] border border-[#3f3f3c] rounded-lg p-4 text-sm leading-relaxed">
-            <h2 className="text-lg font-bold text-[#f4f2ec] mb-3">
-              {il.name} yangın arşivi: {ayAdi(arsiv.baslangic.slice(0, 7))} ayından bu yana
-            </h2>
-            {arsiv.toplam === 0 ? (
-              <p className="text-[#a3a09a]">
-                YangınRadar arşivinin başladığı {arsiv.baslangic} tarihinden bu yana {il.name} sınırları
-                içinde orta ya da yüksek güvenli bir uydu ısı tespiti kaydedilmedi. Bu, ilde hiç yangın
-                çıkmadığı anlamına gelmez: bulut örtüsü, uydunun geçiş saati ve çok küçük yangınlar
-                tespiti engelleyebilir.
-              </p>
-            ) : (
-              <>
-                <p className="text-[#a3a09a]">
-                  Arşivimizin başladığı {arsiv.baslangic} tarihinden bu yana {il.name} sınırları içinde
-                  toplam <strong className="text-[#f4f2ec]">{arsiv.toplam.toLocaleString('tr-TR')}</strong> uydu ısı
-                  tespiti kaydedildi. Bu tespitler <strong className="text-[#f4f2ec]">{arsiv.gunSayisi}</strong> farklı
-                  güne yayılıyor ve{' '}
-                  <strong className="text-[#f4f2ec]">%{Math.round((arsiv.yuksek / arsiv.toplam) * 100)}</strong>&apos;i
-                  yüksek güven düzeyinde.
-                  {arsiv.enYogun && (
-                    <>
-                      {' '}En yoğun ay <strong className="text-[#f4f2ec]">{ayAdi(arsiv.enYogun[0])}</strong> oldu (
-                      {arsiv.enYogun[1].toLocaleString('tr-TR')} tespit).
-                    </>
-                  )}
-                  {arsiv.sonTarih && <> Son tespit tarihi: <strong className="text-[#f4f2ec]">{arsiv.sonTarih}</strong>.</>}
-                  {arsiv.enGuclu > 0 && (
-                    <> Kaydedilen en yüksek yangın ışınım gücü (FRP) {arsiv.enGuclu.toFixed(1)} MW.</>
-                  )}
-                </p>
-                <ul className="mt-4 space-y-1.5" aria-label={`${il.name} aylık tespit sayıları`}>
-                  {arsiv.ayListesi.map(([ym, n]) => {
-                    const max = arsiv.enYogun?.[1] ?? 1
-                    return (
-                      <li key={ym} className="flex items-center gap-3 text-xs">
-                        <span className="w-28 shrink-0 text-[#a3a09a]">{ayAdi(ym)}</span>
+        {/* İle özgü arşiv özeti: geçmiş yıllar + bu yılın ayları */}
+        {(() => {
+          const yillar = yillikListe(il.slug, BU_YIL, arsiv?.toplam ?? null)
+          const ilkYil = yillar[0]?.yil ?? BU_YIL
+          const toplamTum = yillar.reduce((t, y) => t + y.tespit, 0)
+          const enYogunYil = [...yillar].sort((x, y) => y.tespit - x.tespit)[0]
+          const maxYil = enYogunYil?.tespit || 1
+          return (
+            <section className="mt-8 bg-[#262624] border border-[#3f3f3c] rounded-lg p-4 text-sm leading-relaxed">
+              <h2 className="text-lg font-bold text-[#f4f2ec] mb-3">
+                {il.name} yangın arşivi{yillar.length > 1 ? `: ${ilkYil}'den bu yana` : ''}
+              </h2>
+              {yillar.length > 1 && (
+                <>
+                  <p className="text-[#a3a09a]">
+                    NASA&apos;nın VIIRS uydu verisine göre {ilkYil}&apos;den bu yana {il.name} sınırları içinde toplam{' '}
+                    <strong className="text-[#f4f2ec]">{toplamTum.toLocaleString('tr-TR')}</strong> orta ve yüksek
+                    güvenli ısı tespiti kaydedildi.
+                    {enYogunYil && enYogunYil.tespit > 0 && (
+                      <>
+                        {' '}En yoğun yıl <strong className="text-[#f4f2ec]">{enYogunYil.yil}</strong> oldu (
+                        {enYogunYil.tespit.toLocaleString('tr-TR')} tespit).
+                      </>
+                    )}
+                  </p>
+                  <ul className="mt-4 space-y-1.5" aria-label={`${il.name} yıllara göre tespit sayıları`}>
+                    {yillar.map((y) => (
+                      <li key={y.yil} className="flex items-center gap-3 text-xs">
+                        <span className="w-12 shrink-0 text-[#a3a09a]">{y.yil}</span>
                         <span className="flex-1 h-2.5 bg-[#1a1a18] rounded">
                           <span
                             className="block h-2.5 rounded bg-[#EF9F27]"
-                            style={{ width: `${Math.max(2, (n / max) * 100)}%` }}
+                            style={{ width: `${Math.max(1, (y.tespit / maxYil) * 100)}%` }}
                           />
                         </span>
-                        <span className="w-12 text-right text-[#f4f2ec] font-bold">{n}</span>
+                        <span className="w-14 text-right text-[#f4f2ec] font-bold">{y.tespit.toLocaleString('tr-TR')}</span>
                       </li>
-                    )
-                  })}
-                </ul>
-                <p className="mt-3 text-xs text-[#64645f]">
-                  Tespit sayısı yangın sayısı değildir: büyük bir yangın tek geçişte onlarca nokta
-                  üretebilir, endüstriyel ısı kaynakları ve anız yakımları da sayıma girebilir.{' '}
-                  <Link href="/rehber/uydu-yangin-tespiti-nasil-calisir" className="text-[#EF9F27] underline">
-                    Uydu tespitleri nasıl okunur?
-                  </Link>
+                    ))}
+                  </ul>
+                  <h3 className="text-base font-bold text-[#f4f2ec] mt-6 mb-2">{BU_YIL} yılı aylara göre</h3>
+                </>
+              )}
+              {!arsiv || arsiv.toplam === 0 ? (
+                <p className="text-[#a3a09a]">
+                  {BU_YIL} yılında {il.name} sınırları içinde orta ya da yüksek güvenli bir uydu ısı tespiti
+                  kaydedilmedi. Bu, ilde hiç yangın çıkmadığı anlamına gelmez: bulut örtüsü, uydunun geçiş saati ve
+                  çok küçük yangınlar tespiti engelleyebilir.
                 </p>
-              </>
-            )}
-          </section>
-        )}
+              ) : (
+                <>
+                  <p className="text-[#a3a09a]">
+                    {BU_YIL} yılında {il.name} sınırları içinde{' '}
+                    <strong className="text-[#f4f2ec]">{arsiv.toplam.toLocaleString('tr-TR')}</strong> uydu ısı
+                    tespiti kaydedildi. Bu tespitler <strong className="text-[#f4f2ec]">{arsiv.gunSayisi}</strong> farklı
+                    güne yayılıyor ve{' '}
+                    <strong className="text-[#f4f2ec]">%{Math.round((arsiv.yuksek / arsiv.toplam) * 100)}</strong>&apos;i
+                    yüksek güven düzeyinde.
+                    {arsiv.enYogun && (
+                      <>
+                        {' '}En yoğun ay <strong className="text-[#f4f2ec]">{ayAdi(arsiv.enYogun[0])}</strong> oldu (
+                        {arsiv.enYogun[1].toLocaleString('tr-TR')} tespit).
+                      </>
+                    )}
+                    {arsiv.sonTarih && <> Son tespit tarihi: <strong className="text-[#f4f2ec]">{arsiv.sonTarih}</strong>.</>}
+                    {arsiv.enGuclu > 0 && (
+                      <> Bu yıl kaydedilen en yüksek yangın ışınım gücü (FRP) {arsiv.enGuclu.toFixed(1)} MW.</>
+                    )}
+                  </p>
+                  <ul className="mt-4 space-y-1.5" aria-label={`${il.name} ${BU_YIL} aylık tespit sayıları`}>
+                    {arsiv.ayListesi.map(([ym, n]) => {
+                      const max = arsiv.enYogun?.[1] ?? 1
+                      return (
+                        <li key={ym} className="flex items-center gap-3 text-xs">
+                          <span className="w-28 shrink-0 text-[#a3a09a]">{ayAdi(ym)}</span>
+                          <span className="flex-1 h-2.5 bg-[#1a1a18] rounded">
+                            <span
+                              className="block h-2.5 rounded bg-[#EF9F27]"
+                              style={{ width: `${Math.max(2, (n / max) * 100)}%` }}
+                            />
+                          </span>
+                          <span className="w-12 text-right text-[#f4f2ec] font-bold">{n}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </>
+              )}
+              <p className="mt-3 text-xs text-[#64645f]">
+                Tespit sayısı yangın sayısı değildir: büyük bir yangın tek geçişte onlarca nokta üretebilir,
+                endüstriyel ısı kaynakları ve anız yakımları da sayıma girebilir.{' '}
+                <Link href="/rehber/uydu-yangin-tespiti-nasil-calisir" className="text-[#EF9F27] underline">
+                  Uydu tespitleri nasıl okunur?
+                </Link>
+              </p>
+            </section>
+          )
+        })()}
 
         {/* SEO için açıklayıcı metin */}
         <section className="mt-8 text-sm leading-relaxed">

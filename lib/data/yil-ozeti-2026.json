@@ -1,118 +1,118 @@
 {
  "yil": 2026,
  "uretildi": "2026-12-06",
- "ilkTarih": "2026-05-23",
+ "ilkTarih": "2026-01-01",
  "sonTarih": "2026-12-06",
- "tumTespit": 24301,
- "sabitKaynakTespit": 4239,
- "sabitKaynakNokta": 81,
- "tespit": 20062,
- "yuksekGuven": 2209,
- "olaySayisi": 8618,
+ "tumTespit": 32679,
+ "sabitKaynakTespit": 8205,
+ "sabitKaynakNokta": 115,
+ "tespit": 24474,
+ "yuksekGuven": 2359,
+ "olaySayisi": 10724,
  "aylik": [
-  0,
-  0,
-  0,
-  0,
-  66,
-  2004,
-  2469,
-  2923,
-  6357,
-  6137,
-  59,
-  47
+  189,
+  463,
+  483,
+  198,
+  164,
+  1956,
+  2432,
+  2870,
+  6322,
+  6113,
+  3223,
+  61
  ],
  "iller": [
   {
    "slug": "mardin",
    "ad": "Mardin",
-   "tespit": 2552,
-   "yuksekGuven": 458
-  },
-  {
-   "slug": "sirnak",
-   "ad": "Şırnak",
-   "tespit": 1952,
-   "yuksekGuven": 283
+   "tespit": 3172,
+   "yuksekGuven": 484
   },
   {
    "slug": "sanliurfa",
    "ad": "Şanlıurfa",
-   "tespit": 1736,
-   "yuksekGuven": 209
+   "tespit": 2939,
+   "yuksekGuven": 269
   },
   {
-   "slug": "osmaniye",
-   "ad": "Osmaniye",
-   "tespit": 1207,
-   "yuksekGuven": 93
+   "slug": "sirnak",
+   "ad": "Şırnak",
+   "tespit": 2014,
+   "yuksekGuven": 284
   },
   {
    "slug": "konya",
    "ad": "Konya",
-   "tespit": 859,
-   "yuksekGuven": 80
+   "tespit": 1267,
+   "yuksekGuven": 107
+  },
+  {
+   "slug": "osmaniye",
+   "ad": "Osmaniye",
+   "tespit": 1227,
+   "yuksekGuven": 93
   },
   {
    "slug": "diyarbakir",
    "ad": "Diyarbakır",
-   "tespit": 698,
-   "yuksekGuven": 48
+   "tespit": 890,
+   "yuksekGuven": 52
   },
   {
    "slug": "yozgat",
    "ad": "Yozgat",
-   "tespit": 517,
+   "tespit": 565,
    "yuksekGuven": 24
   },
   {
    "slug": "adana",
    "ad": "Adana",
-   "tespit": 495,
+   "tespit": 551,
    "yuksekGuven": 26
-  },
-  {
-   "slug": "kirsehir",
-   "ad": "Kırşehir",
-   "tespit": 434,
-   "yuksekGuven": 31
-  },
-  {
-   "slug": "kirikkale",
-   "ad": "Kırıkkale",
-   "tespit": 414,
-   "yuksekGuven": 22
   },
   {
    "slug": "ankara",
    "ad": "Ankara",
-   "tespit": 412,
-   "yuksekGuven": 27
+   "tespit": 521,
+   "yuksekGuven": 28
   },
   {
-   "slug": "mugla",
-   "ad": "Muğla",
-   "tespit": 393,
-   "yuksekGuven": 139
+   "slug": "kirikkale",
+   "ad": "Kırıkkale",
+   "tespit": 466,
+   "yuksekGuven": 23
+  },
+  {
+   "slug": "kirsehir",
+   "ad": "Kırşehir",
+   "tespit": 457,
+   "yuksekGuven": 31
+  },
+  {
+   "slug": "edirne",
+   "ad": "Edirne",
+   "tespit": 430,
+   "yuksekGuven": 13
   },
   {
    "slug": "adiyaman",
    "ad": "Adıyaman",
-   "tespit": 389,
-   "yuksekGuven": 29
+   "tespit": 423,
+   "yuksekGuven": 30
   },
   {
    "slug": "cankiri",
    "ad": "Çankırı",
-   "tespit": 386,
+   "tespit": 421,
    "yuksekGuven": 22
   },
   {
-   "slug": "kilis",
-   "ad": "Kilis",
-   "tespit": 369,
-   "yuksekGuven": 37
+   "slug": "afyonkarahisar",
+   "ad": "Afyonkarahisar",
+   "tespit": 413,
+   "yuksekGuven": 32
   }
  ],
  "enBuyukOlaylar": [
@@ -136,6 +136,27 @@
    "enYuksekFrp": 140,
    "lat": 37.209,
    "lon": 35.99
+  },
+  {
+   "iller": [
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    },
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2026-11-10",
+   "bitis": "2026-11-18",
+   "gorulenGun": 9,
+   "tespit": 283,
+   "yuksekGuven": 14,
+   "piksel": 243,
+   "enYuksekFrp": 41,
+   "lat": 36.99,
+   "lon": 40.154
   },
   {
    "iller": [
@@ -178,6 +199,27 @@
    "enYuksekFrp": 232,
    "lat": 39.32,
    "lon": 26.928
+  },
+  {
+   "iller": [
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    },
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2026-11-23",
+   "bitis": "2026-11-28",
+   "gorulenGun": 6,
+   "tespit": 142,
+   "yuksekGuven": 9,
+   "piksel": 128,
+   "enYuksekFrp": 33,
+   "lat": 36.961,
+   "lon": 40.169
   },
   {
    "iller": [
@@ -250,6 +292,27 @@
   {
    "iller": [
     {
+     "slug": "mardin",
+     "ad": "Mardin"
+    },
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    }
+   ],
+   "baslangic": "2026-11-25",
+   "bitis": "2026-11-28",
+   "gorulenGun": 4,
+   "tespit": 100,
+   "yuksekGuven": 6,
+   "piksel": 86,
+   "enYuksekFrp": 43,
+   "lat": 37.071,
+   "lon": 40.19
+  },
+  {
+   "iller": [
+    {
      "slug": "adana",
      "ad": "Adana"
     },
@@ -261,12 +324,29 @@
    "baslangic": "2026-10-07",
    "bitis": "2026-10-11",
    "gorulenGun": 5,
-   "tespit": 89,
+   "tespit": 66,
    "yuksekGuven": 2,
-   "piksel": 61,
+   "piksel": 62,
    "enYuksekFrp": 35,
-   "lat": 37.287,
-   "lon": 35.675
+   "lat": 37.288,
+   "lon": 35.672
+  },
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2026-11-26",
+   "bitis": "2026-11-28",
+   "gorulenGun": 3,
+   "tespit": 61,
+   "yuksekGuven": 6,
+   "piksel": 56,
+   "enYuksekFrp": 43,
+   "lat": 37.103,
+   "lon": 40.454
   },
   {
    "iller": [
@@ -322,74 +402,6 @@
    "enYuksekFrp": 65,
    "lat": 37.114,
    "lon": 30.78
-  },
-  {
-   "iller": [
-    {
-     "slug": "mardin",
-     "ad": "Mardin"
-    }
-   ],
-   "baslangic": "2026-06-18",
-   "bitis": "2026-06-19",
-   "gorulenGun": 2,
-   "tespit": 56,
-   "yuksekGuven": 11,
-   "piksel": 51,
-   "enYuksekFrp": 109,
-   "lat": 36.909,
-   "lon": 40.316
-  },
-  {
-   "iller": [
-    {
-     "slug": "canakkale",
-     "ad": "Çanakkale"
-    }
-   ],
-   "baslangic": "2026-10-05",
-   "bitis": "2026-10-11",
-   "gorulenGun": 7,
-   "tespit": 54,
-   "yuksekGuven": 1,
-   "piksel": 49,
-   "enYuksekFrp": 18,
-   "lat": 40.823,
-   "lon": 26.276
-  },
-  {
-   "iller": [
-    {
-     "slug": "sirnak",
-     "ad": "Şırnak"
-    }
-   ],
-   "baslangic": "2026-09-16",
-   "bitis": "2026-09-18",
-   "gorulenGun": 3,
-   "tespit": 53,
-   "yuksekGuven": 20,
-   "piksel": 45,
-   "enYuksekFrp": 31,
-   "lat": 36.832,
-   "lon": 42.777
-  },
-  {
-   "iller": [
-    {
-     "slug": "sirnak",
-     "ad": "Şırnak"
-    }
-   ],
-   "baslangic": "2026-08-05",
-   "bitis": "2026-08-06",
-   "gorulenGun": 2,
-   "tespit": 43,
-   "yuksekGuven": 19,
-   "piksel": 38,
-   "enYuksekFrp": 72,
-   "lat": 36.992,
-   "lon": 42.18
   }
  ]
 }

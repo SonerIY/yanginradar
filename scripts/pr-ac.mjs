@@ -47,7 +47,21 @@ if (cmd === 'list') {
     body: JSON.stringify({ title, head, base: 'main', body: readFileSync(bodyFile, 'utf8') }),
   })
   console.log(pr.html_url)
+} else if (cmd === 'status') {
+  // node scripts/pr-ac.mjs status <no> — birleştirilebilirlik ve CI sonuçları
+  const pr = await gh(`/pulls/${args[0]}`)
+  const checks = await gh(`/commits/${pr.head.sha}/check-runs`)
+  console.log(`#${pr.number} ${pr.title}\nmergeable=${pr.mergeable} state=${pr.mergeable_state}`)
+  for (const c of checks.check_runs) console.log(`  ${c.name}: ${c.status}/${c.conclusion}`)
+} else if (cmd === 'merge') {
+  // node scripts/pr-ac.mjs merge <no> — yalnızca site sahibinin isteğiyle çalıştırılır
+  const pr = await gh(`/pulls/${args[0]}`)
+  const sonuc = await gh(`/pulls/${args[0]}/merge`, {
+    method: 'PUT',
+    body: JSON.stringify({ merge_method: 'merge', sha: pr.head.sha }),
+  })
+  console.log(`#${args[0]} ${sonuc.merged ? 'birleştirildi' : 'birleştirilemedi'}: ${sonuc.message}`)
 } else {
-  console.error('Komut: list | create')
+  console.error('Komut: list | create | status | merge')
   process.exit(1)
 }
