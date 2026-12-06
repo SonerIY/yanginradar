@@ -15,6 +15,12 @@ Biçim: `slug` · kategori · konu ve notlar
 - `yangin-riski-yuksek-gunlerde-ne-yapmali` · hazirlik · Yüksek tehlike günleri: MGM MEUS ve EFFIS tehlike haritaları nasıl okunur, OGM ormana giriş yasakları, o gün yapılmaması gerekenler (MGM, OGM, EFFIS)
 - `ilk-yardim-cantasi-ne-olmali` · hazirlik · Ev ve araç ilk yardım çantasının içeriği, yanık ve duman için ek malzemeler, son kullanma kontrolü (Kızılay, Sağlık Bakanlığı, AFAD)
 - `arac-icin-acil-durum-cantasi` · hazirlik · Araçta bulundurulacaklar, yakıt seviyesi, tahliye sırasında araç hazırlığı (AFAD, Ready.gov, CAL FIRE)
+- `orman-yangini-nedenleri-ve-onlemleri` · bilgi · Öğrencilerin ödev için aradığı soru: orman yangınları neden çıkar, nasıl önlenir, bireyin ve devletin yapabilecekleri; sade dil, maddeli özet (OGM, Tarım ve Orman Bakanlığı, MEB ders içerikleri)
+- `orman-yangininin-zararlari` · bilgi · Yangının toprağa, suya, yaban hayatına, iklime ve insana zararları; rakamlar resmî kaynaktan (OGM, EFFIS, WMO)
+- `dunyada-orman-yangini-sezonlari` · bilgi · Kuzey ve güney yarımkürede sezonlar; Aralık–Şubat'ta Avustralya, Şili, Arjantin; Kaliforniya'nın kış yangınları; haritada neden kışın da nokta görülür (NASA FIRMS, EFFIS/GWIS, Avustralya BoM)
+- `yanan-alanlara-fidan-bagisi-nasil-yapilir` · bilgi · OGM ve resmî kanallarla fidan bağışı, hatıra ormanı, yanan alanların ağaçlandırma süreci ve Anayasa m.169 (OGM, TEMA)
+- `kis-aylarinda-orman-yangini` · bilgi · Kışın da yangın çıkar mı: kuru ve rüzgârlı kış günleri, anız/çalı yakma, Karadeniz'de sonbahar–kış yangınları (OGM istatistikleri, MGM)
+- `dunya-ormancilik-gunu-ve-orman-haftasi` · bilgi · 21 Mart Dünya Ormancılık Günü ve Orman Haftası (Mart): tarihçe, Türkiye'nin orman varlığı, yangın sezonu öncesi hazırlık (FAO, OGM) — Mart başında yayımlanmalı
 - `ormanda-ates-yakma-kurallari` · hazirlik · Piknik, kamp, mangal: OGM'nin ormana giriş yasakları, izinli alanlar, söndürme (OGM duyuruları, 6831 sayılı Orman Kanunu)
 - `aniz-yakma-neden-yasak` · bilgi · Anız yakmanın toprağa ve ormana zararı, yasal dayanak, alternatifler (Tarım ve Orman Bakanlığı, Çevre Kanunu)
 - `112-177-yangin-ihbari-nasil-yapilir` · yangin-aninda · İhbarda ne söylenir, konum nasıl paylaşılır (telefonda koordinat, adres tarifi), yanlış ihbarın sonuçları (112 Acil Çağrı, OGM)

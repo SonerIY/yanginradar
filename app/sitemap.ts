@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 0.7,
     },
+    { url: `${SITE_URL}/orman-yanginlari-2026`, lastModified: '2026-12-06', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/sozluk`, lastModified: '2026-12-04', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/sss`, lastModified: '2026-12-04', changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/iletisim`, lastModified: '2026-12-04', changeFrequency: 'yearly', priority: 0.3 },

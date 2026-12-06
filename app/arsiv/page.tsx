@@ -5,6 +5,7 @@ import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import AdInArticle from '@/components/ads/AdInArticle'
 import MonthlyTrendChart from '@/components/charts/MonthlyTrendChart'
 import { createServerSupabaseClient } from '@/lib/supabase'
+import { tumSatirlar } from '@/lib/sayfali-sorgu'
 
 export const revalidate = 3600 // 1 saat
 
@@ -62,15 +63,16 @@ async function fetchYearStats(year: number): Promise<YearStats> {
     const start = `${year}-01-01`
     const end = `${year}-12-31`
 
-    const { data } = await supabase
-      .from('fires')
-      .select('acq_date, il_slug, il_name, confidence')
-      .gte('acq_date', start)
-      .lte('acq_date', end)
-      .in('confidence', ['h', 'n'])
-      .limit(50000)
-
-    const rows = (data ?? []) as FireRow[]
+    const rows = await tumSatirlar<FireRow>((from, to) =>
+      supabase
+        .from('fires')
+        .select('acq_date, il_slug, il_name, confidence')
+        .gte('acq_date', start)
+        .lte('acq_date', end)
+        .in('confidence', ['h', 'n'])
+        .order('acq_date', { ascending: true })
+        .range(from, to),
+    )
 
     // Aylık gruplama
     const byMonth: number[] = Array(12).fill(0)
@@ -136,7 +138,8 @@ export default async function ArchivePage() {
           </h1>
           <p className="mt-2 text-sm text-[#a3a09a]">
             NASA FIRMS uydularıyla tespit edilen yüksek + orta güvenli ısı noktalarının
-            yıllık aylık özeti.{' '}
+            yıllık aylık özeti. Resmî bilanço, büyük yangınlar ve 2025 karşılaştırması için{' '}
+            <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetine</Link> bakın.{' '}
             {stats.earliestDate && (
               <>İlk kayıt: <strong className="text-[#EF9F27]">{tr(stats.earliestDate)}</strong>.</>
             )}
