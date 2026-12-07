@@ -60,6 +60,27 @@ const olaylar = [...kume.values()].filter((a) => a.length >= 5).map((a) => {
   }
 }).sort((x, y) => y.piksel - x.piksel)
 
+// 3) Tarım havzaları: anız/hasat artığı yakmalarının yoğun olduğu ovalar. Buradaki kümeler büyük ihtimalle
+// orman yangını değildir; sayfalarda "tarım havzaları dışındaki" yangınlar ayrıca listelenir.
+const TARIM_HAVZALARI = [
+  { ad: 'Güneydoğu Anadolu ovaları', lat: [36.6, 38.4], lon: [38.3, 42.6] },
+  { ad: 'Çukurova', lat: [36.55, 37.45], lon: [34.75, 36.35] },
+  { ad: 'Konya ovası', lat: [37.2, 38.6], lon: [32.0, 34.2] },
+  { ad: 'Meriç–Ergene (Trakya)', lat: [40.6, 41.8], lon: [26.0, 27.6] },
+  { ad: 'Muş ovası', lat: [38.85, 39.35], lon: [41.3, 42.6] },
+  // Her yıl aynı yerde, sonbaharda günlerce süren kümeler (anız, sazlık ve ova yakmaları)
+  { ad: 'Beyşehir gölü çevresi', lat: [37.65, 37.95], lon: [31.5, 31.85] },
+  { ad: 'Kahramanmaraş ovası', lat: [37.2, 37.5], lon: [36.75, 37.25] },
+  { ad: 'Elbistan–Göksun ovası', lat: [38.1, 38.4], lon: [36.9, 37.35] },
+  { ad: 'Adapazarı ovası', lat: [40.68, 40.88], lon: [30.3, 30.65] },
+  { ad: 'Gediz ovası (Manisa)', lat: [38.5, 38.72], lon: [27.4, 27.75] },
+]
+const tarimda = (lat, lon) => TARIM_HAVZALARI.some((h) => lat >= h.lat[0] && lat <= h.lat[1] && lon >= h.lon[0] && lon <= h.lon[1])
+const disOlaylar = olaylar.filter((o) => !tarimda(o.lat, o.lon))
+const disi = yangin.filter((r) => !tarimda(r.lat, r.lon))
+const aylikDisi = Array(12).fill(0); const ilDisi = {}
+for (const r of disi) { aylikDisi[Number(r.acq_date.slice(5, 7)) - 1]++; if (r.il_slug) { ilDisi[r.il_slug] = ilDisi[r.il_slug] || { slug: r.il_slug, ad: r.il_name, tespit: 0, yuksekGuven: 0 }; ilDisi[r.il_slug].tespit++; if (r.confidence === 'h') ilDisi[r.il_slug].yuksekGuven++ } }
+
 const aylik = Array(12).fill(0); const ilSay = {}
 for (const r of yangin) { aylik[Number(r.acq_date.slice(5, 7)) - 1]++; if (r.il_slug) { ilSay[r.il_slug] = ilSay[r.il_slug] || { slug: r.il_slug, ad: r.il_name, tespit: 0, yuksekGuven: 0 }; ilSay[r.il_slug].tespit++; if (r.confidence === 'h') ilSay[r.il_slug].yuksekGuven++ } }
 
@@ -71,6 +92,11 @@ const cikti = {
   olaySayisi: [...kume.values()].length, aylik,
   iller: Object.values(ilSay).sort((a, b) => b.tespit - a.tespit).slice(0, 15),
   enBuyukOlaylar: olaylar.slice(0, 15),
+  tarimDisi: {
+    tespit: disi.length, aylik: aylikDisi,
+    iller: Object.values(ilDisi).sort((a, b) => b.tespit - a.tespit).slice(0, 15),
+    olaylar: disOlaylar.slice(0, 15),
+  },
 }
 fs.writeFileSync(`lib/data/yil-ozeti-${YIL}.json`, JSON.stringify(cikti, null, 1))
 console.log({ ...cikti, iller: cikti.iller.slice(0, 5), enBuyukOlaylar: undefined })

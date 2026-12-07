@@ -18,6 +18,13 @@ export interface YilOzeti {
   aylik: number[]
   iller: { slug: string; ad: string; tespit: number; yuksekGuven: number }[]
   enBuyukOlaylar: Olay[]
+  /** Tarım havzaları (anız yakma ovaları) dışındaki tespitler */
+  tarimDisi?: {
+    tespit: number
+    aylik: number[]
+    iller: { slug: string; ad: string; tespit: number; yuksekGuven: number }[]
+    olaylar: Olay[]
+  }
 }
 export interface Olay {
   iller: { slug: string; ad: string }[]
@@ -38,7 +45,7 @@ export interface Donem {
   bit: string
 }
 
-const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+export const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
 export const AY_TAM = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 export function tarih(d: string): string {
@@ -50,7 +57,7 @@ export function aralik(a: string, b: string): string {
 }
 export const sayi = (n: number) => n.toLocaleString('tr-TR')
 
-function OlayIller({ o }: { o: Olay }) {
+export function OlayIller({ o }: { o: Olay }) {
   return (
     <>
       {o.iller.map((il, i) => (
@@ -88,10 +95,10 @@ export default function UyduBolumu({
       <h2 className="text-xl font-bold text-[#f4f2ec] mt-8 mb-3">Uydunun gözünden {ozet.yil}</h2>
       <p className="mb-3">
         NASA&apos;nın VIIRS uydusu {tarih(ozet.ilkTarih)} – {tarih(ozet.sonTarih)} {ozet.yil} arasında Türkiye sınırları
-        içinde <strong className="text-[#f4f2ec]">{sayi(ozet.tumTespit)}</strong> orta ve yüksek güvenli ısı noktası
+        içinde <strong className="text-[#f4f2ec]">{sayi(ozet.tumTespit)}</strong>{' '}orta ve yüksek güvenli ısı noktası
         gördü. Bunların {sayi(ozet.sabitKaynakTespit)}&apos;i, haftalarca aynı noktada ısı veren{' '}
         {ozet.sabitKaynakNokta} sabit kaynaktan (sanayi tesisleri, santraller) geliyor; bunları ayıkladık. Geriye kalan{' '}
-        <strong className="text-[#f4f2ec]">{sayi(ozet.tespit)} tespit</strong> en çok {AY_TAM[enYogunAy]} ayında
+        <strong className="text-[#f4f2ec]">{sayi(ozet.tespit)} tespit</strong>{' '}en çok {AY_TAM[enYogunAy]} ayında
         görüldü.
       </p>
       <section className="bg-[#262624] border border-[#3f3f3c] rounded-lg p-4 mb-3">

@@ -79,7 +79,7 @@ export default function YilOzeti2025() {
         <nav className="text-xs mb-3">
           <Link href="/" className="hover:text-[#f4f2ec]">Ana sayfa</Link>
           <span className="mx-2">/</span>
-          <Link href="/arsiv" className="hover:text-[#f4f2ec]">Arşiv</Link>
+          <Link href="/orman-yanginlari" className="hover:text-[#f4f2ec]">Yıllara göre yangınlar</Link>
           <span className="mx-2">/</span>
           <span className="text-[#f4f2ec]">2025 yıl özeti</span>
         </nav>
@@ -90,7 +90,7 @@ export default function YilOzeti2025() {
         <p className="mb-6">
           2025, Türkiye&apos;de 2021&apos;den bu yana en çok orman alanının yandığı yıl oldu. Bu sayfada resmî bilançoyu,
           sezonun büyük yangınlarını ve NASA uydusunun o yıl Türkiye üzerinde gördüklerini bir araya getirdik.{' '}
-          <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetinde</Link> iki yılı
+          <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetinde</Link>{' '}iki yılı
           karşılaştırdık.
         </p>
 
@@ -111,7 +111,7 @@ export default function YilOzeti2025() {
         <h2 className="text-xl font-bold text-[#f4f2ec] mt-8 mb-3">Resmî bilanço</h2>
         <p className="mb-3">
           OGM&apos;nin 2025 faaliyet raporuna göre 2025&apos;te <strong className="text-[#f4f2ec]">3.224 orman yangını</strong>{' '}
-          çıktı ve <strong className="text-[#f4f2ec]">81.473 hektar</strong> orman zarar gördü. Bu, 139.503 hektarın
+          çıktı ve <strong className="text-[#f4f2ec]">81.473 hektar</strong>{' '}orman zarar gördü. Bu, 139.503 hektarın
           yandığı 2021&apos;den sonraki en ağır yıldı. Tarım ve Orman Bakanlığı&apos;nın 2026 karşılaştırmasına göre aynı
           yıl ayrıca 4.285 kırsal alan yangınına müdahale edildi.
         </p>
@@ -133,20 +133,20 @@ export default function YilOzeti2025() {
         <h2 className="text-xl font-bold text-[#f4f2ec] mt-8 mb-3">Sezonun büyük yangınları</h2>
         <ul className="list-disc pl-5 space-y-2 mb-3">
           <li>
-            <strong className="text-[#f4f2ec]">Haziran sonu, İzmir:</strong> Seferihisar&apos;daki yangın 29 Haziran&apos;da
+            <strong className="text-[#f4f2ec]">Haziran sonu, İzmir:</strong>{' '}Seferihisar&apos;daki yangın 29 Haziran&apos;da
             Menderes sınırına ulaştı. 2 Temmuz&apos;da Çeşme&apos;de çıkan yangın ertesi gün, aynı gün başlayan Ödemiş
             yangını 5 Temmuz&apos;da kontrol altına alındı.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">2 Temmuz:</strong> Bakan Yumaklı, İzmir, Manisa, Hatay ve Bilecik&apos;te 6
+            <strong className="text-[#f4f2ec]">2 Temmuz:</strong>{' '}Bakan Yumaklı, İzmir, Manisa, Hatay ve Bilecik&apos;te 6
             bölgedeki yangınların tamamen kontrol altına alındığını açıkladı.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">23 Temmuz, Eskişehir Seyitgazi:</strong> Rüzgârla yön değiştiren alevler
+            <strong className="text-[#f4f2ec]">23 Temmuz, Eskişehir Seyitgazi:</strong>{' '}Rüzgârla yön değiştiren alevler
             arasında kalan 5 orman işçisi ve 5 AKUT gönüllüsü hayatını kaybetti.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">Temmuz sonu:</strong> Karabük, Bursa ve Antalya&apos;da ikinci dalga
+            <strong className="text-[#f4f2ec]">Temmuz sonu:</strong>{' '}Karabük, Bursa ve Antalya&apos;da ikinci dalga
             yaşandı. İzmir ve Bilecik &quot;genel hayata etkili afet bölgesi&quot; ilan edildi.
           </li>
         </ul>
@@ -173,8 +173,13 @@ export default function YilOzeti2025() {
         <h2 className="text-xl font-bold text-[#f4f2ec] mt-8 mb-3">Yangınlar canlıları nasıl etkiliyor?</h2>
         <p className="mb-3">
           Yangınların yaban hayatına etkisini, en savunmasız türleri ve karakulak örneğini{' '}
-          <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetinde</Link> anlattık.
-          Önceki yılların resmî rakamları için{' '}
+          <Link href="/orman-yanginlari-2026" className="text-[#EF9F27] underline">2026 yıl özetinde</Link>{' '}anlattık.
+          2012&apos;den bu yana her yılın özeti için{' '}
+          <Link href="/orman-yanginlari" className="text-[#EF9F27] underline">yıllara göre orman yangınları</Link>{' '}
+          sayfasına,{' '}
+          <Link href="/orman-yanginlari-2024" className="text-[#EF9F27] underline">2024</Link>{' '}ve{' '}
+          <Link href="/orman-yanginlari-2021" className="text-[#EF9F27] underline">2021</Link>{' '}özetlerine; yangınla
+          mücadele kapasitesi için{' '}
           <Link href="/rehber/turkiyenin-orman-yangini-mucadele-envanteri" className="text-[#EF9F27] underline">
             Türkiye&apos;nin yangınla mücadele envanteri
           </Link>{' '}

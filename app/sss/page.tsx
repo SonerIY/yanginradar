@@ -174,7 +174,7 @@ export default function SSSPage() {
 
         <section className="p-4 bg-[#3a1f1d] border border-[#7b3531] rounded-lg">
           <p className="text-[#f4f2ec]">
-            Bir yangın görüyorsanız beklemeyin: <strong>112</strong> Acil Çağrı Merkezi&apos;ni arayın.
+            Bir yangın görüyorsanız beklemeyin: <strong>112</strong>{' '}Acil Çağrı Merkezi&apos;ni arayın.
           </p>
         </section>
       </div>

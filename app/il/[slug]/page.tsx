@@ -9,6 +9,7 @@ import { IL_LIST, getIlBySlug, getNearbyIller } from '@/lib/il-data'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
 import ilYillik from '@/lib/data/il-yillik.json'
+import IlUyduArsivi from '@/components/il/IlUyduArsivi'
 import { formatSatellite } from '@/lib/firms'
 import { fetchCurrentWeather } from '@/lib/weather'
 import { riskFromWeather, riskColor, riskLabel } from '@/lib/risk'
@@ -401,11 +402,11 @@ export default async function IlPage({
                 <>
                   <p className="text-[#a3a09a]">
                     NASA&apos;nın VIIRS uydu verisine göre {ilkYil}&apos;den bu yana {il.name} sınırları içinde toplam{' '}
-                    <strong className="text-[#f4f2ec]">{toplamTum.toLocaleString('tr-TR')}</strong> orta ve yüksek
+                    <strong className="text-[#f4f2ec]">{toplamTum.toLocaleString('tr-TR')}</strong>{' '}orta ve yüksek
                     güvenli ısı tespiti kaydedildi.
                     {enYogunYil && enYogunYil.tespit > 0 && (
                       <>
-                        {' '}En yoğun yıl <strong className="text-[#f4f2ec]">{enYogunYil.yil}</strong> oldu (
+                        {' '}En yoğun yıl <strong className="text-[#f4f2ec]">{enYogunYil.yil}</strong>{' '}oldu (
                         {enYogunYil.tespit.toLocaleString('tr-TR')} tespit).
                       </>
                     )}
@@ -437,14 +438,14 @@ export default async function IlPage({
                 <>
                   <p className="text-[#a3a09a]">
                     {BU_YIL} yılında {il.name} sınırları içinde{' '}
-                    <strong className="text-[#f4f2ec]">{arsiv.toplam.toLocaleString('tr-TR')}</strong> uydu ısı
-                    tespiti kaydedildi. Bu tespitler <strong className="text-[#f4f2ec]">{arsiv.gunSayisi}</strong> farklı
+                    <strong className="text-[#f4f2ec]">{arsiv.toplam.toLocaleString('tr-TR')}</strong>{' '}uydu ısı
+                    tespiti kaydedildi. Bu tespitler <strong className="text-[#f4f2ec]">{arsiv.gunSayisi}</strong>{' '}farklı
                     güne yayılıyor ve{' '}
                     <strong className="text-[#f4f2ec]">%{Math.round((arsiv.yuksek / arsiv.toplam) * 100)}</strong>&apos;i
                     yüksek güven düzeyinde.
                     {arsiv.enYogun && (
                       <>
-                        {' '}En yoğun ay <strong className="text-[#f4f2ec]">{ayAdi(arsiv.enYogun[0])}</strong> oldu (
+                        {' '}En yoğun ay <strong className="text-[#f4f2ec]">{ayAdi(arsiv.enYogun[0])}</strong>{' '}oldu (
                         {arsiv.enYogun[1].toLocaleString('tr-TR')} tespit).
                       </>
                     )}
@@ -483,13 +484,16 @@ export default async function IlPage({
           )
         })()}
 
+        {/* Uydu arşivinden ile özgü notlar: mevsim, eğilim, sıralama, en büyük kümeler */}
+        <IlUyduArsivi slug={il.slug} ad={il.name} />
+
         {/* SEO için açıklayıcı metin */}
         <section className="mt-8 text-sm leading-relaxed">
           <h2 className="text-lg font-bold text-[#f4f2ec] mb-3">
             {il.name} için yangın takibi nasıl yapılır?
           </h2>
           <p className="text-[#a3a09a]">
-            YangınRadar, {il.name} ilindeki aktif orman yangınlarını NASA&apos;nın <strong className="text-[#f4f2ec]">VIIRS sensörlü NOAA-20 ve NOAA-21 uyduları</strong> üzerinden gelen yaklaşık gerçek-zamanlı ısı verisi ile her 3 saatte bir günceller. Yukarıdaki harita
+            YangınRadar, {il.name} ilindeki aktif orman yangınlarını NASA&apos;nın <strong className="text-[#f4f2ec]">VIIRS sensörlü NOAA-20 ve NOAA-21 uyduları</strong>{' '}üzerinden gelen yaklaşık gerçek-zamanlı ısı verisi ile her 3 saatte bir günceller. Yukarıdaki harita
             ve tablo, son 7 günde {il.name} bölgesinde tespit edilen ısı kaynaklarını gösterir.
             Yüksek güvenli (kırmızı) tespitler genellikle gerçek bir orman yangınına işaret eder;
             orta güvenli (turuncu) tespitler ise endüstriyel ısı kaynakları, anız yangınları veya
@@ -500,7 +504,7 @@ export default async function IlPage({
             {weather?.humidity.toFixed(0) ?? '—'}) ve rüzgâr hızı (
             {weather?.windSpeed ? (weather.windSpeed * 3.6).toFixed(0) : '—'} km/s) kullanılarak
             hesaplanır. Yangın çıkma ihtimali yüksek günlerde dışarıda ateş yakmaktan kaçının,
-            şüpheli durumları <strong className="text-[#E24B4A]">112</strong> veya <strong className="text-[#E24B4A]">177</strong>{' '}
+            şüpheli durumları <strong className="text-[#E24B4A]">112</strong>{' '}veya <strong className="text-[#E24B4A]">177</strong>{' '}
             (Orman Yangını İhbar Hattı) numaralarına bildirin.
           </p>
         </section>

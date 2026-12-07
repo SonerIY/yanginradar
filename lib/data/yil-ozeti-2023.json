@@ -1,0 +1,765 @@
+{
+ "yil": 2023,
+ "uretildi": "2026-12-07",
+ "ilkTarih": "2023-01-01",
+ "sonTarih": "2023-12-31",
+ "tumTespit": 36742,
+ "sabitKaynakTespit": 11387,
+ "sabitKaynakNokta": 134,
+ "tespit": 25355,
+ "yuksekGuven": 1451,
+ "olaySayisi": 10581,
+ "aylik": [
+  2608,
+  878,
+  379,
+  158,
+  183,
+  1893,
+  2285,
+  2436,
+  4629,
+  4939,
+  2535,
+  2432
+ ],
+ "iller": [
+  {
+   "slug": "sanliurfa",
+   "ad": "Şanlıurfa",
+   "tespit": 5417,
+   "yuksekGuven": 385
+  },
+  {
+   "slug": "mardin",
+   "ad": "Mardin",
+   "tespit": 2613,
+   "yuksekGuven": 159
+  },
+  {
+   "slug": "konya",
+   "ad": "Konya",
+   "tespit": 1752,
+   "yuksekGuven": 81
+  },
+  {
+   "slug": "diyarbakir",
+   "ad": "Diyarbakır",
+   "tespit": 1618,
+   "yuksekGuven": 93
+  },
+  {
+   "slug": "adiyaman",
+   "ad": "Adıyaman",
+   "tespit": 1188,
+   "yuksekGuven": 84
+  },
+  {
+   "slug": "adana",
+   "ad": "Adana",
+   "tespit": 1157,
+   "yuksekGuven": 73
+  },
+  {
+   "slug": "kahramanmaras",
+   "ad": "Kahramanmaraş",
+   "tespit": 746,
+   "yuksekGuven": 50
+  },
+  {
+   "slug": "edirne",
+   "ad": "Edirne",
+   "tespit": 707,
+   "yuksekGuven": 32
+  },
+  {
+   "slug": "osmaniye",
+   "ad": "Osmaniye",
+   "tespit": 633,
+   "yuksekGuven": 27
+  },
+  {
+   "slug": "hatay",
+   "ad": "Hatay",
+   "tespit": 535,
+   "yuksekGuven": 43
+  },
+  {
+   "slug": "sivas",
+   "ad": "Sivas",
+   "tespit": 509,
+   "yuksekGuven": 28
+  },
+  {
+   "slug": "gaziantep",
+   "ad": "Gaziantep",
+   "tespit": 440,
+   "yuksekGuven": 21
+  },
+  {
+   "slug": "canakkale",
+   "ad": "Çanakkale",
+   "tespit": 405,
+   "yuksekGuven": 30
+  },
+  {
+   "slug": "corum",
+   "ad": "Çorum",
+   "tespit": 392,
+   "yuksekGuven": 8
+  },
+  {
+   "slug": "sirnak",
+   "ad": "Şırnak",
+   "tespit": 375,
+   "yuksekGuven": 37
+  }
+ ],
+ "enBuyukOlaylar": [
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    },
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    }
+   ],
+   "baslangic": "2023-01-10",
+   "bitis": "2023-01-27",
+   "gorulenGun": 17,
+   "tespit": 489,
+   "yuksekGuven": 19,
+   "piksel": 433,
+   "enYuksekFrp": 58,
+   "lat": 37.124,
+   "lon": 40.3
+  },
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2023-01-01",
+   "bitis": "2023-01-06",
+   "gorulenGun": 6,
+   "tespit": 393,
+   "yuksekGuven": 14,
+   "piksel": 368,
+   "enYuksekFrp": 60,
+   "lat": 37.102,
+   "lon": 40.343
+  },
+  {
+   "iller": [
+    {
+     "slug": "konya",
+     "ad": "Konya"
+    }
+   ],
+   "baslangic": "2023-09-10",
+   "bitis": "2023-09-26",
+   "gorulenGun": 17,
+   "tespit": 208,
+   "yuksekGuven": 10,
+   "piksel": 191,
+   "enYuksekFrp": 64,
+   "lat": 37.827,
+   "lon": 31.675
+  },
+  {
+   "iller": [
+    {
+     "slug": "osmaniye",
+     "ad": "Osmaniye"
+    },
+    {
+     "slug": "adana",
+     "ad": "Adana"
+    }
+   ],
+   "baslangic": "2023-08-30",
+   "bitis": "2023-09-22",
+   "gorulenGun": 20,
+   "tespit": 170,
+   "yuksekGuven": 4,
+   "piksel": 154,
+   "enYuksekFrp": 26,
+   "lat": 37.197,
+   "lon": 36.008
+  },
+  {
+   "iller": [
+    {
+     "slug": "canakkale",
+     "ad": "Çanakkale"
+    }
+   ],
+   "baslangic": "2023-08-22",
+   "bitis": "2023-08-23",
+   "gorulenGun": 2,
+   "tespit": 158,
+   "yuksekGuven": 21,
+   "piksel": 137,
+   "enYuksekFrp": 344,
+   "lat": 40.115,
+   "lon": 26.512
+  },
+  {
+   "iller": [
+    {
+     "slug": "canakkale",
+     "ad": "Çanakkale"
+    }
+   ],
+   "baslangic": "2023-07-17",
+   "bitis": "2023-07-18",
+   "gorulenGun": 2,
+   "tespit": 118,
+   "yuksekGuven": 8,
+   "piksel": 104,
+   "enYuksekFrp": 295,
+   "lat": 40.181,
+   "lon": 26.562
+  },
+  {
+   "iller": [
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    },
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2023-11-06",
+   "bitis": "2023-11-13",
+   "gorulenGun": 8,
+   "tespit": 114,
+   "yuksekGuven": 13,
+   "piksel": 102,
+   "enYuksekFrp": 60,
+   "lat": 36.958,
+   "lon": 40.138
+  },
+  {
+   "iller": [
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    }
+   ],
+   "baslangic": "2023-01-18",
+   "bitis": "2023-01-27",
+   "gorulenGun": 10,
+   "tespit": 103,
+   "yuksekGuven": 2,
+   "piksel": 97,
+   "enYuksekFrp": 58,
+   "lat": 37.329,
+   "lon": 39.544
+  },
+  {
+   "iller": [
+    {
+     "slug": "osmaniye",
+     "ad": "Osmaniye"
+    },
+    {
+     "slug": "adana",
+     "ad": "Adana"
+    }
+   ],
+   "baslangic": "2023-08-23",
+   "bitis": "2023-09-08",
+   "gorulenGun": 16,
+   "tespit": 97,
+   "yuksekGuven": 3,
+   "piksel": 90,
+   "enYuksekFrp": 53,
+   "lat": 37.352,
+   "lon": 35.955
+  },
+  {
+   "iller": [
+    {
+     "slug": "sanliurfa",
+     "ad": "Şanlıurfa"
+    }
+   ],
+   "baslangic": "2023-06-17",
+   "bitis": "2023-06-30",
+   "gorulenGun": 13,
+   "tespit": 92,
+   "yuksekGuven": 6,
+   "piksel": 83,
+   "enYuksekFrp": 42,
+   "lat": 36.912,
+   "lon": 39.076
+  },
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2023-12-27",
+   "bitis": "2023-12-31",
+   "gorulenGun": 5,
+   "tespit": 87,
+   "yuksekGuven": 4,
+   "piksel": 81,
+   "enYuksekFrp": 18,
+   "lat": 37.095,
+   "lon": 40.429
+  },
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2023-12-17",
+   "bitis": "2023-12-20",
+   "gorulenGun": 4,
+   "tespit": 71,
+   "yuksekGuven": 5,
+   "piksel": 62,
+   "enYuksekFrp": 32,
+   "lat": 37.046,
+   "lon": 40.3
+  },
+  {
+   "iller": [
+    {
+     "slug": "mardin",
+     "ad": "Mardin"
+    }
+   ],
+   "baslangic": "2023-11-29",
+   "bitis": "2023-12-05",
+   "gorulenGun": 7,
+   "tespit": 65,
+   "yuksekGuven": 5,
+   "piksel": 61,
+   "enYuksekFrp": 29,
+   "lat": 37.012,
+   "lon": 40.234
+  },
+  {
+   "iller": [
+    {
+     "slug": "diyarbakir",
+     "ad": "Diyarbakır"
+    }
+   ],
+   "baslangic": "2023-10-06",
+   "bitis": "2023-10-15",
+   "gorulenGun": 10,
+   "tespit": 67,
+   "yuksekGuven": 6,
+   "piksel": 59,
+   "enYuksekFrp": 39,
+   "lat": 38.071,
+   "lon": 41.052
+  },
+  {
+   "iller": [
+    {
+     "slug": "adana",
+     "ad": "Adana"
+    },
+    {
+     "slug": "osmaniye",
+     "ad": "Osmaniye"
+    }
+   ],
+   "baslangic": "2023-08-30",
+   "bitis": "2023-09-14",
+   "gorulenGun": 15,
+   "tespit": 60,
+   "yuksekGuven": 4,
+   "piksel": 58,
+   "enYuksekFrp": 20,
+   "lat": 37.066,
+   "lon": 35.919
+  }
+ ],
+ "tarimDisi": {
+  "tespit": 9121,
+  "aylik": [
+   282,
+   433,
+   239,
+   123,
+   106,
+   365,
+   961,
+   1248,
+   2093,
+   2115,
+   905,
+   251
+  ],
+  "iller": [
+   {
+    "slug": "konya",
+    "ad": "Konya",
+    "tespit": 617,
+    "yuksekGuven": 38
+   },
+   {
+    "slug": "adiyaman",
+    "ad": "Adıyaman",
+    "tespit": 536,
+    "yuksekGuven": 35
+   },
+   {
+    "slug": "sivas",
+    "ad": "Sivas",
+    "tespit": 509,
+    "yuksekGuven": 28
+   },
+   {
+    "slug": "hatay",
+    "ad": "Hatay",
+    "tespit": 486,
+    "yuksekGuven": 41
+   },
+   {
+    "slug": "canakkale",
+    "ad": "Çanakkale",
+    "tespit": 400,
+    "yuksekGuven": 30
+   },
+   {
+    "slug": "corum",
+    "ad": "Çorum",
+    "tespit": 392,
+    "yuksekGuven": 8
+   },
+   {
+    "slug": "kayseri",
+    "ad": "Kayseri",
+    "tespit": 369,
+    "yuksekGuven": 28
+   },
+   {
+    "slug": "ankara",
+    "ad": "Ankara",
+    "tespit": 359,
+    "yuksekGuven": 13
+   },
+   {
+    "slug": "gaziantep",
+    "ad": "Gaziantep",
+    "tespit": 341,
+    "yuksekGuven": 13
+   },
+   {
+    "slug": "afyonkarahisar",
+    "ad": "Afyonkarahisar",
+    "tespit": 306,
+    "yuksekGuven": 25
+   },
+   {
+    "slug": "izmir",
+    "ad": "İzmir",
+    "tespit": 297,
+    "yuksekGuven": 23
+   },
+   {
+    "slug": "igdir",
+    "ad": "Iğdır",
+    "tespit": 282,
+    "yuksekGuven": 8
+   },
+   {
+    "slug": "yozgat",
+    "ad": "Yozgat",
+    "tespit": 267,
+    "yuksekGuven": 7
+   },
+   {
+    "slug": "usak",
+    "ad": "Uşak",
+    "tespit": 233,
+    "yuksekGuven": 4
+   },
+   {
+    "slug": "antalya",
+    "ad": "Antalya",
+    "tespit": 225,
+    "yuksekGuven": 14
+   }
+  ],
+  "olaylar": [
+   {
+    "iller": [
+     {
+      "slug": "canakkale",
+      "ad": "Çanakkale"
+     }
+    ],
+    "baslangic": "2023-08-22",
+    "bitis": "2023-08-23",
+    "gorulenGun": 2,
+    "tespit": 158,
+    "yuksekGuven": 21,
+    "piksel": 137,
+    "enYuksekFrp": 344,
+    "lat": 40.115,
+    "lon": 26.512
+   },
+   {
+    "iller": [
+     {
+      "slug": "canakkale",
+      "ad": "Çanakkale"
+     }
+    ],
+    "baslangic": "2023-07-17",
+    "bitis": "2023-07-18",
+    "gorulenGun": 2,
+    "tespit": 118,
+    "yuksekGuven": 8,
+    "piksel": 104,
+    "enYuksekFrp": 295,
+    "lat": 40.181,
+    "lon": 26.562
+   },
+   {
+    "iller": [
+     {
+      "slug": "hatay",
+      "ad": "Hatay"
+     }
+    ],
+    "baslangic": "2023-08-24",
+    "bitis": "2023-08-29",
+    "gorulenGun": 6,
+    "tespit": 38,
+    "yuksekGuven": 3,
+    "piksel": 34,
+    "enYuksekFrp": 145,
+    "lat": 36.276,
+    "lon": 36.436
+   },
+   {
+    "iller": [
+     {
+      "slug": "canakkale",
+      "ad": "Çanakkale"
+     }
+    ],
+    "baslangic": "2023-01-10",
+    "bitis": "2023-01-10",
+    "gorulenGun": 1,
+    "tespit": 31,
+    "yuksekGuven": 0,
+    "piksel": 27,
+    "enYuksekFrp": 5,
+    "lat": 39.749,
+    "lon": 26.879
+   },
+   {
+    "iller": [
+     {
+      "slug": "antalya",
+      "ad": "Antalya"
+     }
+    ],
+    "baslangic": "2023-07-24",
+    "bitis": "2023-07-26",
+    "gorulenGun": 3,
+    "tespit": 42,
+    "yuksekGuven": 9,
+    "piksel": 27,
+    "enYuksekFrp": 30,
+    "lat": 36.633,
+    "lon": 30.532
+   },
+   {
+    "iller": [
+     {
+      "slug": "hatay",
+      "ad": "Hatay"
+     }
+    ],
+    "baslangic": "2023-07-16",
+    "bitis": "2023-07-17",
+    "gorulenGun": 2,
+    "tespit": 29,
+    "yuksekGuven": 4,
+    "piksel": 26,
+    "enYuksekFrp": 159,
+    "lat": 36.485,
+    "lon": 36.162
+   },
+   {
+    "iller": [
+     {
+      "slug": "hatay",
+      "ad": "Hatay"
+     }
+    ],
+    "baslangic": "2023-08-20",
+    "bitis": "2023-08-25",
+    "gorulenGun": 5,
+    "tespit": 25,
+    "yuksekGuven": 1,
+    "piksel": 25,
+    "enYuksekFrp": 10,
+    "lat": 36.303,
+    "lon": 36.338
+   },
+   {
+    "iller": [
+     {
+      "slug": "balikesir",
+      "ad": "Balıkesir"
+     }
+    ],
+    "baslangic": "2023-10-27",
+    "bitis": "2023-11-01",
+    "gorulenGun": 6,
+    "tespit": 25,
+    "yuksekGuven": 0,
+    "piksel": 25,
+    "enYuksekFrp": 14,
+    "lat": 40.109,
+    "lon": 27.982
+   },
+   {
+    "iller": [
+     {
+      "slug": "edirne",
+      "ad": "Edirne"
+     }
+    ],
+    "baslangic": "2023-09-02",
+    "bitis": "2023-09-02",
+    "gorulenGun": 1,
+    "tespit": 27,
+    "yuksekGuven": 8,
+    "piksel": 23,
+    "enYuksekFrp": 131,
+    "lat": 41.89,
+    "lon": 26.567
+   },
+   {
+    "iller": [
+     {
+      "slug": "konya",
+      "ad": "Konya"
+     }
+    ],
+    "baslangic": "2023-09-16",
+    "bitis": "2023-09-25",
+    "gorulenGun": 9,
+    "tespit": 25,
+    "yuksekGuven": 0,
+    "piksel": 22,
+    "enYuksekFrp": 74,
+    "lat": 37.616,
+    "lon": 31.805
+   },
+   {
+    "iller": [
+     {
+      "slug": "gaziantep",
+      "ad": "Gaziantep"
+     },
+     {
+      "slug": "kahramanmaras",
+      "ad": "Kahramanmaraş"
+     }
+    ],
+    "baslangic": "2023-07-09",
+    "bitis": "2023-07-13",
+    "gorulenGun": 5,
+    "tespit": 18,
+    "yuksekGuven": 1,
+    "piksel": 18,
+    "enYuksekFrp": 11,
+    "lat": 37.454,
+    "lon": 37.659
+   },
+   {
+    "iller": [
+     {
+      "slug": "hatay",
+      "ad": "Hatay"
+     }
+    ],
+    "baslangic": "2023-08-29",
+    "bitis": "2023-09-02",
+    "gorulenGun": 4,
+    "tespit": 20,
+    "yuksekGuven": 3,
+    "piksel": 18,
+    "enYuksekFrp": 38,
+    "lat": 36.421,
+    "lon": 36.48
+   },
+   {
+    "iller": [
+     {
+      "slug": "sivas",
+      "ad": "Sivas"
+     }
+    ],
+    "baslangic": "2023-09-23",
+    "bitis": "2023-09-24",
+    "gorulenGun": 2,
+    "tespit": 22,
+    "yuksekGuven": 0,
+    "piksel": 18,
+    "enYuksekFrp": 12,
+    "lat": 40.159,
+    "lon": 36.94
+   },
+   {
+    "iller": [
+     {
+      "slug": "gaziantep",
+      "ad": "Gaziantep"
+     }
+    ],
+    "baslangic": "2023-06-18",
+    "bitis": "2023-06-19",
+    "gorulenGun": 2,
+    "tespit": 19,
+    "yuksekGuven": 0,
+    "piksel": 17,
+    "enYuksekFrp": 3,
+    "lat": 37.045,
+    "lon": 36.678
+   },
+   {
+    "iller": [
+     {
+      "slug": "hakkari",
+      "ad": "Hakkari"
+     }
+    ],
+    "baslangic": "2023-08-22",
+    "bitis": "2023-08-25",
+    "gorulenGun": 4,
+    "tespit": 29,
+    "yuksekGuven": 1,
+    "piksel": 17,
+    "enYuksekFrp": 43,
+    "lat": 37.237,
+    "lon": 43.92
+   }
+  ]
+ }
+}

@@ -76,7 +76,7 @@ export default function YilOzeti2026() {
         <nav className="text-xs mb-3">
           <Link href="/" className="hover:text-[#f4f2ec]">Ana sayfa</Link>
           <span className="mx-2">/</span>
-          <Link href="/arsiv" className="hover:text-[#f4f2ec]">Arşiv</Link>
+          <Link href="/orman-yanginlari" className="hover:text-[#f4f2ec]">Yıllara göre yangınlar</Link>
           <span className="mx-2">/</span>
           <span className="text-[#f4f2ec]">2026 yıl özeti</span>
         </nav>
@@ -109,9 +109,9 @@ export default function YilOzeti2026() {
         <h2 className="text-xl font-bold text-[#f4f2ec] mt-8 mb-3">Resmî bilanço: 2026&apos;da neler oldu?</h2>
         <p className="mb-3">
           Tarım ve Orman Bakanı İbrahim Yumaklı&apos;nın 5 Kasım 2026&apos;da gazetecilerle paylaştığı verilere göre
-          yıl boyunca <strong className="text-[#f4f2ec]">2.111 orman yangınına</strong> ve{' '}
+          yıl boyunca <strong className="text-[#f4f2ec]">2.111 orman yangınına</strong>{' '}ve{' '}
           <strong className="text-[#f4f2ec]">4.108 kırsal alan yangınına</strong>, toplamda 6.219 yangına müdahale
-          edildi. Yangınlardan etkilenen orman alanı <strong className="text-[#f4f2ec]">24.527 hektar</strong> oldu.
+          edildi. Yangınlardan etkilenen orman alanı <strong className="text-[#f4f2ec]">24.527 hektar</strong>{' '}oldu.
         </p>
         <ul className="list-disc pl-5 space-y-1 mb-3">
           <li>2.111 orman yangınından 1.766&apos;sı 1 hektara ulaşmadan, yüzde 96&apos;sı 10 hektara ulaşmadan kontrol altına alındı.</li>
@@ -195,20 +195,20 @@ export default function YilOzeti2026() {
         </p>
         <ul className="list-disc pl-5 space-y-1 mb-3">
           <li>
-            <strong className="text-[#f4f2ec]">En çok zarar görenler:</strong> Hareket kabiliyeti sınırlı olanlar. Tavşan
+            <strong className="text-[#f4f2ec]">En çok zarar görenler:</strong>{' '}Hareket kabiliyeti sınırlı olanlar. Tavşan
             ve fare gibi küçük memeliler, sürüngenler ve bazı kuşlar. Bitkilerin üzerinde yaşayan küçük canlılar,
             toprak içinde yaşayanlardan daha çok etkilenir.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">Kuşlarda en savunmasız olanlar:</strong> Yerde yuva yapan türler ve henüz
+            <strong className="text-[#f4f2ec]">Kuşlarda en savunmasız olanlar:</strong>{' '}Yerde yuva yapan türler ve henüz
             uçamayan yavrular. Yangın yavru büyütme dönemine denk gelirse kayıp artar.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">Daha az etkilenenler:</strong> Geyik, karaca, yaban domuzu ve ayı gibi
+            <strong className="text-[#f4f2ec]">Daha az etkilenenler:</strong>{' '}Geyik, karaca, yaban domuzu ve ayı gibi
             büyük memeliler ile kuşların çoğu, yanmamış alanlara kaçabilir.
           </li>
           <li>
-            <strong className="text-[#f4f2ec]">Asıl uzun vadeli zarar:</strong> Yaşam alanının yok olması. Çalışmaya göre
+            <strong className="text-[#f4f2ec]">Asıl uzun vadeli zarar:</strong>{' '}Yaşam alanının yok olması. Çalışmaya göre
             yangının yol açtığı habitat değişikliği, hayvan topluluklarını yangın anından çok daha derinden etkiler.
             Yüksek şiddetli tepe yangınları, düşük şiddetli örtü yangınlarına göre çok daha büyük değişiklik yaratır.
           </li>
@@ -230,7 +230,7 @@ export default function YilOzeti2026() {
           <p className="text-[#f4f2ec]">
             Yangınların yüzde 86&apos;sı insan kaynaklı. Ormana yakın yerde ateş yakmayın, duman ya da alev gördüğünüzde
             beklemeden <strong>112</strong>&apos;yi arayın. Hazırlık için{' '}
-            <Link href="/rehber/yangin-hazirlik-cantasi" className="underline">acil durum çantası</Link> ve{' '}
+            <Link href="/rehber/yangin-hazirlik-cantasi" className="underline">acil durum çantası</Link>{' '}ve{' '}
             <Link href="/rehber/evi-orman-yanginina-hazirlamak" className="underline">evi yangına hazırlama</Link>{' '}
             rehberlerimize bakın.
           </p>
