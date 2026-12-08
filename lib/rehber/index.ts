@@ -7,6 +7,7 @@ import { ormanYanginiNasilYayilir } from './yazilar/orman-yangini-nasil-yayilir'
 import { turkiyeYanginMucadeleEnvanteri } from './yazilar/turkiye-yangin-mucadele-envanteri'
 import { ailecePlanTahliye } from './yazilar/ailece-yangin-tahliye-plani'
 import { ormanYanginiDumaniVeSaglik } from './yazilar/orman-yangini-dumani-ve-saglik'
+import { ilkYardimCantasi } from './yazilar/ilk-yardim-cantasi-ne-olmali'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -21,6 +22,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   turkiyeYanginMucadeleEnvanteri,
   ailecePlanTahliye,
   ormanYanginiDumaniVeSaglik,
+  ilkYardimCantasi,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
