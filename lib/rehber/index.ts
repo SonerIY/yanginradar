@@ -8,6 +8,7 @@ import { turkiyeYanginMucadeleEnvanteri } from './yazilar/turkiye-yangin-mucadel
 import { ailecePlanTahliye } from './yazilar/ailece-yangin-tahliye-plani'
 import { ormanYanginiDumaniVeSaglik } from './yazilar/orman-yangini-dumani-ve-saglik'
 import { aracAcilDurumCantasi } from './yazilar/arac-icin-acil-durum-cantasi'
+import { yanginRiskiYuksekGunlerdeNeYapmali } from './yazilar/yangin-riski-yuksek-gunlerde-ne-yapmali'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -23,6 +24,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   ailecePlanTahliye,
   ormanYanginiDumaniVeSaglik,
   aracAcilDurumCantasi,
+  yanginRiskiYuksekGunlerdeNeYapmali,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
