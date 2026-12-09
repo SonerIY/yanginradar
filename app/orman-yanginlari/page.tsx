@@ -48,6 +48,9 @@ export default function OrmanYanginlariYillar() {
     temporalCoverage: `${ILK}/${SON}`,
     spatialCoverage: 'Türkiye',
     creator: { '@type': 'Organization', name: 'YangınRadar', url: 'https://yanginradar.com' },
+    // Derlenen tablo için açık lisans; NASA FIRMS verisi kısıtlamasız açık veridir.
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
     citation: [KAYNAK_TMMOB.url, KAYNAK_DERNEK.url, 'https://firms.modaps.eosdis.nasa.gov/'],
   }
 
