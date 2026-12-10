@@ -10,6 +10,7 @@ import { ormanYanginiDumaniVeSaglik } from './yazilar/orman-yangini-dumani-ve-sa
 import { aracAcilDurumCantasi } from './yazilar/arac-icin-acil-durum-cantasi'
 import { ilkYardimCantasi } from './yazilar/ilk-yardim-cantasi-ne-olmali'
 import { yanginRiskiYuksekGunlerdeNeYapmali } from './yazilar/yangin-riski-yuksek-gunlerde-ne-yapmali'
+import { ormanYanginiNedenleriVeOnlemleri } from './yazilar/orman-yangini-nedenleri-ve-onlemleri'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -27,6 +28,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   aracAcilDurumCantasi,
   ilkYardimCantasi,
   yanginRiskiYuksekGunlerdeNeYapmali,
+  ormanYanginiNedenleriVeOnlemleri,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
