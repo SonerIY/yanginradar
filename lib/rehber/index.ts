@@ -10,6 +10,7 @@ import { ormanYanginiDumaniVeSaglik } from './yazilar/orman-yangini-dumani-ve-sa
 import { aracAcilDurumCantasi } from './yazilar/arac-icin-acil-durum-cantasi'
 import { ilkYardimCantasi } from './yazilar/ilk-yardim-cantasi-ne-olmali'
 import { yanginRiskiYuksekGunlerdeNeYapmali } from './yazilar/yangin-riski-yuksek-gunlerde-ne-yapmali'
+import { kisAylarindaOrmanYangini } from './yazilar/kis-aylarinda-orman-yangini'
 import { yananAlanlaraFidanBagisi } from './yazilar/yanan-alanlara-fidan-bagisi'
 import { dunyadaOrmanYanginiSezonlari } from './yazilar/dunyada-orman-yangini-sezonlari'
 import { ormanYangininZararlari } from './yazilar/orman-yangininin-zararlari'
@@ -31,6 +32,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   aracAcilDurumCantasi,
   ilkYardimCantasi,
   yanginRiskiYuksekGunlerdeNeYapmali,
+  kisAylarindaOrmanYangini,
   yananAlanlaraFidanBagisi,
   dunyadaOrmanYanginiSezonlari,
   ormanYangininZararlari,
