@@ -16,6 +16,7 @@ import { dunyadaOrmanYanginiSezonlari } from './yazilar/dunyada-orman-yangini-se
 import { ormanYangininZararlari } from './yazilar/orman-yangininin-zararlari'
 import { ormanYanginiNedenleriVeOnlemleri } from './yazilar/orman-yangini-nedenleri-ve-onlemleri'
 import { ormandaAtesYakmaKurallari } from './yazilar/ormanda-ates-yakma-kurallari'
+import { anizYakmaNedenYasak } from './yazilar/aniz-yakma-neden-yasak'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -39,6 +40,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   ormanYangininZararlari,
   ormanYanginiNedenleriVeOnlemleri,
   ormandaAtesYakmaKurallari,
+  anizYakmaNedenYasak,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
