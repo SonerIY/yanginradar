@@ -5,8 +5,9 @@ import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import Last30DaysChart from '@/components/charts/Last30DaysChart'
 import NewsList from '@/components/news/NewsList'
 import AdInArticle from '@/components/ads/AdInArticle'
-import { createServerSupabaseClient } from '@/lib/supabase'
+import { createCachedServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
+import { yanginOzet } from '@/lib/yangin-ozet'
 import { getRecentArchivedNews } from '@/lib/news-server'
 
 export const revalidate = 600
@@ -51,10 +52,43 @@ async function fetchStats(): Promise<AggregateStats> {
   }
 
   try {
-    const supabase = createServerSupabaseClient()
+    const supabase = createCachedServerSupabaseClient(10 * 60)
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
       .toISOString()
       .slice(0, 10)
+
+    // Önce veritabanında sayım (birkaç KB). Fonksiyon yoksa eski yönteme düş.
+    const ozet = await yanginOzet(supabase, { baslangic: thirtyDaysAgo })
+    if (ozet) {
+      const byDate: Record<string, number> = {}
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+        byDate[d] = 0
+      }
+      const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+      const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+      let thisWeek = 0
+      let lastWeek = 0
+      let highCount = 0
+      let nominalCount = 0
+      for (const g of ozet.gunluk) {
+        const adet = g.h + g.n
+        if (byDate[g.t] !== undefined) byDate[g.t] += adet
+        if (g.t >= sevenDaysAgo) thisWeek += adet
+        else if (g.t >= fourteenDaysAgo) lastWeek += adet
+        highCount += g.h
+        nominalCount += g.n
+      }
+      return {
+        daily: Object.entries(byDate).map(([date, count]) => ({ date: date.slice(5), count })),
+        topIller: ozet.iller.slice(0, 10).map((i) => ({ slug: i.slug, name: i.name, count: i.adet })),
+        thisWeek,
+        lastWeek,
+        total30d: highCount + nominalCount,
+        highCount,
+        nominalCount,
+      }
+    }
 
     const rows = await tumSatirlar<FireRow>((from, to) =>
       supabase

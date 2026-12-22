@@ -1,5 +1,5 @@
 import HomeShell from './HomeShell'
-import { createServerSupabaseClient } from '@/lib/supabase'
+import { createCachedServerSupabaseClient } from '@/lib/supabase'
 import { getCountryWideFireNews } from '@/lib/news-server'
 import { IL_LIST } from '@/lib/il-data'
 import type { FirePoint } from '@/types'
@@ -30,7 +30,8 @@ async function fetchFiresFromSupabase(): Promise<{
   }
 
   try {
-    const supabase = createServerSupabaseClient()
+    // Cron 3 saatte bir yazıyor; 5 dk edge önbelleği yeterince taze.
+    const supabase = createCachedServerSupabaseClient(5 * 60)
     const today = new Date().toISOString().slice(0, 10)
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000)
       .toISOString()
@@ -67,7 +68,8 @@ async function fetchRegionStats(): Promise<Record<string, RegionStatRow>> {
     return {}
   }
   try {
-    const supabase = createServerSupabaseClient()
+    // Cron 3 saatte bir yazıyor; 5 dk edge önbelleği yeterince taze.
+    const supabase = createCachedServerSupabaseClient(5 * 60)
     const { data } = await supabase
       .from('region_stats')
       .select(
