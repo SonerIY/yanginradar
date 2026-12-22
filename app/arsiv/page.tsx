@@ -4,8 +4,9 @@ import Navbar from '@/components/ui/Navbar'
 import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import AdInArticle from '@/components/ads/AdInArticle'
 import MonthlyTrendChart from '@/components/charts/MonthlyTrendChart'
-import { createServerSupabaseClient } from '@/lib/supabase'
+import { createCachedServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
+import { yanginOzet } from '@/lib/yangin-ozet'
 
 export const revalidate = 3600 // 1 saat
 
@@ -59,9 +60,34 @@ async function fetchYearStats(year: number): Promise<YearStats> {
   }
 
   try {
-    const supabase = createServerSupabaseClient()
+    // Yıllık arşiv yavaş değişir: sorgu sonucu 6 saat edge önbelleğinde kalır.
+    const supabase = createCachedServerSupabaseClient(6 * 60 * 60)
     const start = `${year}-01-01`
     const end = `${year}-12-31`
+
+    // Önce veritabanında sayım (birkaç KB). Fonksiyon yoksa eski yönteme düş.
+    const ozet = await yanginOzet(supabase, { baslangic: start, bitis: end })
+    if (ozet) {
+      const byMonth: number[] = Array(12).fill(0)
+      let highCount = 0
+      let nominalCount = 0
+      let earliest = ''
+      for (const g of ozet.gunluk) {
+        const monthIdx = Number(g.t.slice(5, 7)) - 1
+        if (monthIdx >= 0 && monthIdx < 12) byMonth[monthIdx] += g.h + g.n
+        highCount += g.h
+        nominalCount += g.n
+        if (!earliest || g.t < earliest) earliest = g.t
+      }
+      return {
+        monthly: MONTH_LABELS.map((m, i) => ({ month: m, count: byMonth[i] })),
+        topIller: ozet.iller.slice(0, 20).map((i) => ({ slug: i.slug, name: i.name, count: i.adet })),
+        total: highCount + nominalCount,
+        highCount,
+        nominalCount,
+        earliestDate: earliest || null,
+      }
+    }
 
     const rows = await tumSatirlar<FireRow>((from, to) =>
       supabase

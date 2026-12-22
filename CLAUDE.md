@@ -371,3 +371,9 @@ export function calculateRiskScore({
 - **NASA FIRMS endpoint:** country code `/TR/` artık desteklenmiyor; bbox kullan: `26,36,45,42` (west,south,east,north)
 - **Next.js 16 + Server Component'larda `dynamic(ssr: false)` yasak** — client-only bileşenleri `'use client'` wrapper içinden dynamic import et (bkz. [FireMapClient.tsx](components/map/FireMapClient.tsx))
 - **Env vars:** lokalde `.env.local`, üretimde Cloudflare Dashboard → Worker → Settings → Variables and Secrets (Secret tipinde — Dashboard'da maskelenir; Plaintext de çalışır ama açıkta görünür)
+
+## Supabase Egress (free plan, 5 GB/ay)
+
+- OpenNext'te incremental cache yok → `revalidate` sayfaları her istekte render edilir. Bu yüzden sayfa/API **okumalarında** `createCachedServerSupabaseClient(ttl)` kullan (Workers Cache API, `lib/supabase.ts`). Cron, push, abonelik gibi taze veri gereken yerlerde `createServerSupabaseClient()`.
+- Sayım/istatistik için satır indirme (`tumSatirlar`) yerine `yanginOzet()` (`lib/yangin-ozet.ts`, Postgres fonksiyonu `yangin_gunluk_ozet`, migration: `supabase/migrations/20261222000000_yangin_gunluk_ozet.sql`).
+- PR build'i (`ci.yml`) Supabase anahtarı olmadan çalışır; env yokken sayfalar boş veriyle render edilmeli.

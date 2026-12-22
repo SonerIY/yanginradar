@@ -2,7 +2,7 @@
 // 'server-only' paketi Cloudflare Workers runtime'ında bazı edge case'lerde
 // patlattığı için kaldırıldı; client'tan import edilmesi build-time'da next
 // tarafından zaten engelleniyor (createServerSupabaseClient server-only).
-import { createServerSupabaseClient } from '@/lib/supabase'
+import { createCachedServerSupabaseClient, createServerSupabaseClient } from '@/lib/supabase'
 import { fetchNews, fetchNewsForIl, buildIlSearchQuery } from '@/lib/news'
 import { getIlBySlug } from '@/lib/il-data'
 import type { NewsItem } from '@/types'
@@ -97,7 +97,7 @@ export async function getIlNews(
     process.env.SUPABASE_SERVICE_ROLE_KEY
   ) {
     try {
-      const supabase = createServerSupabaseClient()
+      const supabase = createCachedServerSupabaseClient(10 * 60)
       const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
       const { data } = await supabase
         .from('news_items')
@@ -146,7 +146,7 @@ export async function getRecentArchivedNews(limit = 6): Promise<NewsItem[]> {
     return []
   }
   try {
-    const supabase = createServerSupabaseClient()
+    const supabase = createCachedServerSupabaseClient(10 * 60)
     const { data } = await supabase
       .from('news_items')
       .select('title, link, source, pub_date, snippet, image_url, il_slug')
