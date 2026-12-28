@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
@@ -119,7 +120,7 @@ function tr(d: string | null): string {
 }
 
 export default async function ArchivePage() {
-  const stats = await fetchYearStats(CURRENT_YEAR)
+  const stats = await onbellekli(`arsiv-${CURRENT_YEAR}-${new Date().toISOString().slice(0, 10)}`, 3600, () => fetchYearStats(CURRENT_YEAR))
 
   return (
     <main className="flex flex-col min-h-screen">

@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -174,9 +175,9 @@ export default async function IlPage({
   if (!il) notFound()
 
   const [ilData, weather, arsiv] = await Promise.all([
-    fetchIlData(il.slug),
+    onbellekli(`il-${il.slug}-${new Date().toISOString().slice(0, 13)}`, 600, () => fetchIlData(il.slug)),
     fetchCurrentWeather(il.lat, il.lon),
-    fetchIlArsiv(il.slug, BU_YIL),
+    onbellekli(`il-arsiv-${il.slug}-${new Date().toISOString().slice(0, 10)}`, 3600, () => fetchIlArsiv(il.slug, BU_YIL)),
   ])
 
   // News'i ilData.weekCount'a göre tetikle (aktif yangın yoksa fetch atılmaz,
