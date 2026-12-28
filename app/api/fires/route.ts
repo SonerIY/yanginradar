@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase'
+import { onbellekli } from '@/lib/onbellek'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -48,7 +49,12 @@ export async function GET(request: Request) {
       query = query.eq('il_slug', il)
     }
 
-    const { data, error } = await query
+    const anahtar = `api-fires-${fromDate}-${confidences.join('')}-${il ?? ''}-${limit}-${today.toISOString().slice(0, 13)}`
+    const { data, error } = await onbellekli(anahtar, 300, async () => {
+      const r = await query
+      if (r.error) throw r.error
+      return { data: r.data, error: null as null | { message: string } }
+    }).catch((e: { message?: string }) => ({ data: null, error: { message: e?.message ?? 'hata' } }))
     if (error) {
       return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
     }

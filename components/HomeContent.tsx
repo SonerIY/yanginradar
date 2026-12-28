@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import HomeShell from './HomeShell'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import { getCountryWideFireNews } from '@/lib/news-server'
@@ -124,8 +125,8 @@ function buildIlSummaryMap(
  */
 export default async function HomeContent() {
   const [{ today, yesterdayCount }, regionStats, countryNews] = await Promise.all([
-    fetchFiresFromSupabase(),
-    fetchRegionStats(),
+    onbellekli(`ana-yanginlar-${new Date().toISOString().slice(0, 10)}`, 600, fetchFiresFromSupabase),
+    onbellekli('ana-bolge', 600, fetchRegionStats),
     getCountryWideFireNews(6),
   ])
 
