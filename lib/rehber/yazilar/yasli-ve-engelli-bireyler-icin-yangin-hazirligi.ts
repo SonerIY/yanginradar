@@ -4,7 +4,7 @@ export const yasliVeEngelliBireylerIcinYanginHazirligi: RehberYazi = {
   slug: 'yasli-ve-engelli-bireyler-icin-yangin-hazirligi',
   title: 'Yaşlı ve Engelli Bireyler İçin Yangın Hazırlığı: Destek Ağı, İlaç, Cihaz ve Erken Tahliye',
   description:
-    'Yaşlı ya da engelli biriyseniz, ya da böyle birine bakıyorsanız: yangın çıkmadan önce destek ağı, ilaç ve cihaz listesi, sağlık kartı ve tahliye planını nasıl hazırlarsınız?',
+    'Yaşlı ya da engelli biriyseniz veya böyle birine bakıyorsanız: yangından önce destek ağı, ilaç ve cihaz listesi, sağlık kartı ve tahliye planı nasıl hazırlanır?',
   category: 'hazirlik',
   publishedAt: '2026-12-21',
   body: `
