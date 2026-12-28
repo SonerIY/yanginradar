@@ -20,6 +20,7 @@ import { anizYakmaNedenYasak } from './yazilar/aniz-yakma-neden-yasak'
 import { yanginIhbariNasilYapilir } from './yazilar/112-177-yangin-ihbari'
 import { turkiyedeOrmanYanginiSezonu } from './yazilar/turkiyede-orman-yangini-sezonu'
 import { evcilVeCiftlikHayvanlariYanginHazirligi } from './yazilar/evcil-ve-ciftlik-hayvanlari-yangin-hazirligi'
+import { yanginSonrasiEveDonus } from './yazilar/yangin-sonrasi-eve-donus'
 import { ormanYanginiVeKonutSigortasi } from './yazilar/orman-yangini-ve-konut-sigortasi'
 import { tarlaVeBahcedeYanginGuvenligi } from './yazilar/tarla-ve-bahcede-yangin-guvenligi'
 import { yasliVeEngelliBireylerIcinYanginHazirligi } from './yazilar/yasli-ve-engelli-bireyler-icin-yangin-hazirligi'
@@ -50,6 +51,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   yanginIhbariNasilYapilir,
   turkiyedeOrmanYanginiSezonu,
   evcilVeCiftlikHayvanlariYanginHazirligi,
+  yanginSonrasiEveDonus,
   ormanYanginiVeKonutSigortasi,
   tarlaVeBahcedeYanginGuvenligi,
   yasliVeEngelliBireylerIcinYanginHazirligi,
