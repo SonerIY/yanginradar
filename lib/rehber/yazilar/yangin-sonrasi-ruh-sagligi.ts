@@ -85,9 +85,6 @@ Kendinize ya da başkalarına zarar verme düşünceleriniz varsa, bunu hemen g�
 
 Yangın sonrasında [aile tahliye planınızı](/rehber/ailece-yangin-tahliye-plani) gözden geçirmek ve [duman ve sağlık](/rehber/orman-yangini-dumani-ve-saglik) konusundaki önerileri okumak da bir sonraki yangına karşı hazırlıklı hissetmenize yardımcı olabilir.
 
-## Kaynaklar
-
-Dünya Sağlık Örgütü'nün acil durumlarda ruh sağlığına ilişkin bilgi notu, Kızılhaç ve Kızılay Hareketi'nin orman yangınlarına ilişkin rehber notu ve İstanbul'da hazırlanan Afetlerde Psikososyal Destek Rehberi, bu yazının dayandığı başlıca kaynaklardır.
 `,
   sources: [
     {
