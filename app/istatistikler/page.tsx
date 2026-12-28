@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
@@ -129,7 +130,7 @@ async function fetchStats(): Promise<AggregateStats> {
 
 export default async function StatsPage() {
   const [stats, recentNews] = await Promise.all([
-    fetchStats(),
+    onbellekli(`istatistik-${new Date().toISOString().slice(0, 10)}`, 1800, fetchStats),
     getRecentArchivedNews(6),
   ])
   const diff = stats.thisWeek - stats.lastWeek
