@@ -1,10 +1,11 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
 import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import AdInArticle from '@/components/ads/AdInArticle'
 import MonthlyTrendChart from '@/components/charts/MonthlyTrendChart'
-import { createCachedServerSupabaseClient } from '@/lib/supabase'
+import { createServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
 import { yanginOzet } from '@/lib/yangin-ozet'
 
@@ -60,8 +61,7 @@ async function fetchYearStats(year: number): Promise<YearStats> {
   }
 
   try {
-    // Yıllık arşiv yavaş değişir: sorgu sonucu 6 saat edge önbelleğinde kalır.
-    const supabase = createCachedServerSupabaseClient(6 * 60 * 60)
+    const supabase = createServerSupabaseClient()
     const start = `${year}-01-01`
     const end = `${year}-12-31`
 
@@ -145,7 +145,7 @@ function tr(d: string | null): string {
 }
 
 export default async function ArchivePage() {
-  const stats = await fetchYearStats(CURRENT_YEAR)
+  const stats = await onbellekli(`arsiv-${CURRENT_YEAR}-${new Date().toISOString().slice(0, 10)}`, 3600, () => fetchYearStats(CURRENT_YEAR))
 
   return (
     <main className="flex flex-col min-h-screen">

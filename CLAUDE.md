@@ -374,6 +374,6 @@ export function calculateRiskScore({
 
 ## Supabase Egress (free plan, 5 GB/ay)
 
-- OpenNext'te incremental cache yok → `revalidate` sayfaları her istekte render edilir. Bu yüzden sayfa/API **okumalarında** `createCachedServerSupabaseClient(ttl)` kullan (Workers Cache API, `lib/supabase.ts`). Cron, push, abonelik gibi taze veri gereken yerlerde `createServerSupabaseClient()`.
+- OpenNext'te incremental cache yok → `revalidate` sayfaları her istekte render edilir. Bu yüzden sayfa/API okumalarını `onbellekli(anahtar, saniye, fn)` ile sar (Workers Cache API, `lib/onbellek.ts`). Cron, push, abonelik gibi taze veri gereken yerler önbelleksiz kalır.
 - Sayım/istatistik için satır indirme (`tumSatirlar`) yerine `yanginOzet()` (`lib/yangin-ozet.ts`, Postgres fonksiyonu `yangin_gunluk_ozet`, migration: `supabase/migrations/20261222000000_yangin_gunluk_ozet.sql`).
 - PR build'i (`ci.yml`) Supabase anahtarı olmadan çalışır; env yokken sayfalar boş veriyle render edilmeli.

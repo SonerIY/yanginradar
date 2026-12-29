@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -6,7 +7,7 @@ import Navbar from '@/components/ui/Navbar'
 import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import AdSquare from '@/components/ads/AdSquare'
 import { IL_LIST, getIlBySlug, getNearbyIller } from '@/lib/il-data'
-import { createCachedServerSupabaseClient } from '@/lib/supabase'
+import { createServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
 import { yanginOzet } from '@/lib/yangin-ozet'
 import ilYillik from '@/lib/data/il-yillik.json'
@@ -67,8 +68,7 @@ async function fetchIlData(slug: string) {
   }
 
   try {
-    // Cron 3 saatte bir yazıyor; 5 dk edge önbelleği yeterince taze.
-    const supabase = createCachedServerSupabaseClient(5 * 60)
+    const supabase = createServerSupabaseClient()
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
     const today = new Date().toISOString().slice(0, 10)
 
@@ -109,7 +109,7 @@ function ayAdi(ym: string): string {
 async function fetchIlArsiv(slug: string, yil: number) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null
   try {
-    const supabase = createCachedServerSupabaseClient(60 * 60)
+    const supabase = createServerSupabaseClient()
 
     // Önce veritabanında sayım (birkaç KB). Fonksiyon yoksa eski yönteme düş.
     const ozet = await yanginOzet(supabase, { baslangic: `${yil}-01-01`, ilSlug: slug })
@@ -202,9 +202,9 @@ export default async function IlPage({
   if (!il) notFound()
 
   const [ilData, weather, arsiv] = await Promise.all([
-    fetchIlData(il.slug),
+    onbellekli(`il-${il.slug}-${new Date().toISOString().slice(0, 13)}`, 600, () => fetchIlData(il.slug)),
     fetchCurrentWeather(il.lat, il.lon),
-    fetchIlArsiv(il.slug, BU_YIL),
+    onbellekli(`il-arsiv-${il.slug}-${new Date().toISOString().slice(0, 10)}`, 3600, () => fetchIlArsiv(il.slug, BU_YIL)),
   ])
 
   // News'i ilData.weekCount'a göre tetikle (aktif yangın yoksa fetch atılmaz,

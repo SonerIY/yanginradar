@@ -1,3 +1,4 @@
+import { onbellekli } from '@/lib/onbellek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
@@ -5,7 +6,7 @@ import AdLeaderboard from '@/components/ads/AdLeaderboard'
 import Last30DaysChart from '@/components/charts/Last30DaysChart'
 import NewsList from '@/components/news/NewsList'
 import AdInArticle from '@/components/ads/AdInArticle'
-import { createCachedServerSupabaseClient } from '@/lib/supabase'
+import { createServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
 import { yanginOzet } from '@/lib/yangin-ozet'
 import { getRecentArchivedNews } from '@/lib/news-server'
@@ -52,7 +53,7 @@ async function fetchStats(): Promise<AggregateStats> {
   }
 
   try {
-    const supabase = createCachedServerSupabaseClient(10 * 60)
+    const supabase = createServerSupabaseClient()
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
       .toISOString()
       .slice(0, 10)
@@ -163,7 +164,7 @@ async function fetchStats(): Promise<AggregateStats> {
 
 export default async function StatsPage() {
   const [stats, recentNews] = await Promise.all([
-    fetchStats(),
+    onbellekli(`istatistik-${new Date().toISOString().slice(0, 10)}`, 1800, fetchStats),
     getRecentArchivedNews(6),
   ])
   const diff = stats.thisWeek - stats.lastWeek

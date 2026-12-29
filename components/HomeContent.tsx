@@ -1,5 +1,6 @@
+import { onbellekli } from '@/lib/onbellek'
 import HomeShell from './HomeShell'
-import { createCachedServerSupabaseClient } from '@/lib/supabase'
+import { createServerSupabaseClient } from '@/lib/supabase'
 import { getCountryWideFireNews } from '@/lib/news-server'
 import { IL_LIST } from '@/lib/il-data'
 import type { FirePoint } from '@/types'
@@ -30,8 +31,7 @@ async function fetchFiresFromSupabase(): Promise<{
   }
 
   try {
-    // Cron 3 saatte bir yazıyor; 5 dk edge önbelleği yeterince taze.
-    const supabase = createCachedServerSupabaseClient(5 * 60)
+    const supabase = createServerSupabaseClient()
     const today = new Date().toISOString().slice(0, 10)
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000)
       .toISOString()
@@ -68,8 +68,7 @@ async function fetchRegionStats(): Promise<Record<string, RegionStatRow>> {
     return {}
   }
   try {
-    // Cron 3 saatte bir yazıyor; 5 dk edge önbelleği yeterince taze.
-    const supabase = createCachedServerSupabaseClient(5 * 60)
+    const supabase = createServerSupabaseClient()
     const { data } = await supabase
       .from('region_stats')
       .select(
@@ -126,8 +125,8 @@ function buildIlSummaryMap(
  */
 export default async function HomeContent() {
   const [{ today, yesterdayCount }, regionStats, countryNews] = await Promise.all([
-    fetchFiresFromSupabase(),
-    fetchRegionStats(),
+    onbellekli(`ana-yanginlar-${new Date().toISOString().slice(0, 10)}`, 600, fetchFiresFromSupabase),
+    onbellekli('ana-bolge', 600, fetchRegionStats),
     getCountryWideFireNews(6),
   ])
 
