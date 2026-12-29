@@ -25,6 +25,7 @@ import { yanginSonrasiEveDonus } from './yazilar/yangin-sonrasi-eve-donus'
 import { ormanYanginiVeKonutSigortasi } from './yazilar/orman-yangini-ve-konut-sigortasi'
 import { tarlaVeBahcedeYanginGuvenligi } from './yazilar/tarla-ve-bahcede-yangin-guvenligi'
 import { yasliVeEngelliBireylerIcinYanginHazirligi } from './yazilar/yasli-ve-engelli-bireyler-icin-yangin-hazirligi'
+import { ormanKoylerindeYanginGonulluluk } from './yazilar/orman-koylerinde-yangin-gonulluluk'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -57,6 +58,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   ormanYanginiVeKonutSigortasi,
   tarlaVeBahcedeYanginGuvenligi,
   yasliVeEngelliBireylerIcinYanginHazirligi,
+  ormanKoylerindeYanginGonulluluk,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
