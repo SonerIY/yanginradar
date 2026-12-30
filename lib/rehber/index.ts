@@ -26,6 +26,7 @@ import { ormanYanginiVeKonutSigortasi } from './yazilar/orman-yangini-ve-konut-s
 import { tarlaVeBahcedeYanginGuvenligi } from './yazilar/tarla-ve-bahcede-yangin-guvenligi'
 import { yasliVeEngelliBireylerIcinYanginHazirligi } from './yazilar/yasli-ve-engelli-bireyler-icin-yangin-hazirligi'
 import { ormanKoylerindeYanginGonulluluk } from './yazilar/orman-koylerinde-yangin-gonulluluk'
+import { yangindaAracIleTahliye } from './yazilar/yanginda-arac-ile-tahliye'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -59,6 +60,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   tarlaVeBahcedeYanginGuvenligi,
   yasliVeEngelliBireylerIcinYanginHazirligi,
   ormanKoylerindeYanginGonulluluk,
+  yangindaAracIleTahliye,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
