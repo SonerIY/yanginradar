@@ -9,6 +9,7 @@ import AdSquare from '@/components/ads/AdSquare'
 import { IL_LIST, getIlBySlug, getNearbyIller } from '@/lib/il-data'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import { tumSatirlar } from '@/lib/sayfali-sorgu'
+import { yanginOzet } from '@/lib/yangin-ozet'
 import ilYillik from '@/lib/data/il-yillik.json'
 import IlUyduArsivi from '@/components/il/IlUyduArsivi'
 import { formatSatellite } from '@/lib/firms'
@@ -109,6 +110,32 @@ async function fetchIlArsiv(slug: string, yil: number) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null
   try {
     const supabase = createServerSupabaseClient()
+
+    // Önce veritabanında sayım (birkaç KB). Fonksiyon yoksa eski yönteme düş.
+    const ozet = await yanginOzet(supabase, { baslangic: `${yil}-01-01`, ilSlug: slug })
+    if (ozet) {
+      const aylar = new Map<string, number>()
+      let toplam = 0
+      let yuksek = 0
+      let enGuclu = 0
+      let sonTarih: string | null = null
+      let gunSayisi = 0
+      for (const g of ozet.gunluk) {
+        const adet = g.h + g.n
+        if (adet === 0) continue
+        const ym = g.t.slice(0, 7)
+        aylar.set(ym, (aylar.get(ym) ?? 0) + adet)
+        toplam += adet
+        yuksek += g.h
+        gunSayisi++
+        if (g.f > enGuclu) enGuclu = g.f
+        if (!sonTarih || g.t > sonTarih) sonTarih = g.t
+      }
+      const ayListesi = [...aylar.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+      const enYogun = [...ayListesi].sort((a, b) => b[1] - a[1])[0] ?? null
+      return { toplam, yuksek, gunSayisi, sonTarih, enGuclu, ayListesi, enYogun }
+    }
+
     const rows = await tumSatirlar<{ acq_date: string; confidence: string; frp: number | null }>(
       (from, to) =>
         supabase
