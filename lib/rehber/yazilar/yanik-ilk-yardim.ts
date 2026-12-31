@@ -8,7 +8,7 @@ export const yanikIlkYardim: RehberYazi = {
   category: 'yangin-aninda',
   publishedAt: '2026-12-31',
   body: `
-Bu yazıda bir yanıkta ilk dakikalarda ne yapmanız, neden uzak durmanız ve ne zaman 112'yi aramanız gerektiğini anlatıyoruz. Bilgiler Millî Eğitim Bakanlığı (MEB), Dünya Sağlık Örgütü (WHO), İngiltere Ulusal Sağlık Hizmeti (NHS) ve Avustralya'nın resmî sağlık bilgi hizmeti Healthdirect kaynaklarına dayanır.
+Bu yazıda bir yanıkta ilk dakikalarda ne yapmanız, nelerden kaçınmanız ve ne zaman 112'yi aramanız gerektiğini anlatıyoruz. Bilgiler Millî Eğitim Bakanlığı (MEB), Dünya Sağlık Örgütü (WHO), İngiltere Ulusal Sağlık Hizmeti (NHS) ve Avustralya'nın resmî sağlık bilgi hizmeti Healthdirect kaynaklarına dayanır.
 
 Bu rehber tanı ya da tedavi önerisi değildir ve uygulamalı ilk yardım eğitiminin yerini tutmaz. Yanığın ne kadar ciddi olduğundan emin değilseniz **112'yi arayın.** Orman yangını görürseniz ihbar için 112 ya da 177'yi arayabilirsiniz.
 
