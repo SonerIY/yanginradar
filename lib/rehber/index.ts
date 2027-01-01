@@ -28,6 +28,7 @@ import { yasliVeEngelliBireylerIcinYanginHazirligi } from './yazilar/yasli-ve-en
 import { ormanKoylerindeYanginGonulluluk } from './yazilar/orman-koylerinde-yangin-gonulluluk'
 import { yangindaAracIleTahliye } from './yazilar/yanginda-arac-ile-tahliye'
 import { yanikIlkYardim } from './yazilar/yanik-ilk-yardim'
+import { yanginBolgesindeDroneYasagi } from './yazilar/yangin-bolgesinde-drone-yasagi'
 
 export type { RehberKategori, RehberYazi } from './types'
 
@@ -63,6 +64,7 @@ const TUM_YAZILAR: RehberYazi[] = [
   ormanKoylerindeYanginGonulluluk,
   yangindaAracIleTahliye,
   yanikIlkYardim,
+  yanginBolgesindeDroneYasagi,
 ]
 
 /** Yeniden eskiye sıralı yazılar. */
