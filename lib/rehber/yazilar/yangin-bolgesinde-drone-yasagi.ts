@@ -62,7 +62,7 @@ Talimat bir geçiş dönemi de öngörüyor: operasyon kurallarına tam uyum iç
 
 ### Yaptırımlar
 
-Talimata aykırı hareket edenler hakkında 2920 sayılı Türk Sivil Havacılık Kanunu'nun ceza hükümleri ve SHGM'nin idari para cezalarına ilişkin yönetmeliği uygulanır. SHGM ayrıca operasyon yetkisini ya da pilot lisansını sınırlayabilir, askıya alabilir veya iptal edebilir. Ceza tutarları duruma ve yıla göre değişebildiği için burada rakam vermiyoruz.
+Talimata aykırı hareket edenler hakkında 2920 sayılı Türk Sivil Havacılık Kanunu'nun ceza hükümleri ve SHGM'nin idari para cezalarına ilişkin yönetmeliği uygulanır. Emniyet denetimlerinde talimatın gereklerini karşılamadığı tespit edilen kullanıcıların operasyon yetkisini ya da pilot lisansını SHGM ayrıca sınırlayabilir, askıya alabilir veya iptal edebilir. Ceza tutarları duruma ve yıla göre değişebildiği için burada rakam vermiyoruz.
 
 ## Ormana giriş yasağı da olabilir
 
@@ -91,7 +91,7 @@ Drone'a müdahale etmeye, taş atmaya ya da düşürmeye çalışmayın. Bulundu
 
 ## Gönüllüler ve köy sakinleri için
 
-Yangın sahasında yardım ediyorsanız ve elinizde bir drone varsa, kendi başınıza uçurmayın. İyi niyetli bir keşif uçuşu da havadaki ekipler için aynı riski oluşturur. Havadan görüntü ihtiyacını yangını yöneten ekiplere bırakın; Orman Genel Müdürlüğü'nün yangınların tespiti ve yönetimi için kendi insansız hava araçlarından da yararlanabildiği yönetmelikte yer alıyor. Gönüllü olarak nasıl doğru biçimde destek verebileceğinizi [orman köylerinde yangın gönüllülüğü yazımızda](/rehber/orman-koylerinde-yangin-gonulluluk) bulabilirsiniz.
+Yangın sahasında yardım ediyorsanız ve elinizde bir drone varsa, kendi başınıza uçurmayın. İyi niyetli bir keşif uçuşu da havadaki ekipler için aynı riski oluşturur. Havadan görüntü ihtiyacını yangını yöneten ekiplere bırakın; Orman Genel Müdürlüğü'nün yangınların tespiti ve yönetimi için insansız hava araçlarından da yararlanabildiği yönetmelikte yer alıyor. Gönüllü olarak nasıl doğru biçimde destek verebileceğinizi [orman köylerinde yangın gönüllülüğü yazımızda](/rehber/orman-koylerinde-yangin-gonulluluk) bulabilirsiniz.
 
 ## Özet
 
