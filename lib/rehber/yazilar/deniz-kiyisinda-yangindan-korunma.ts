@@ -72,7 +72,7 @@ Kıyıda bunu şöyle uygulayabilirsiniz:
 ### Kendinizi ısıdan ve dumandan koruyun
 
 - Uzun kollu giysi, uzun pantolon ve kapalı ayakkabı giyin. Mayoyla beklemeyin.
-- Yanınızda yün ya da pamuk gibi doğal elyaftan bir örtü varsa üzerinize alın; UC ANR de açıkta ya da araçta mahsur kalanlar için doğal elyaflı örtü önerir.
+- Yanınızda yün ya da pamuk gibi doğal elyaftan bir örtü varsa üzerinize alın; UC ANR, araçta mahsur kalanlara da doğal elyaflı bir örtüyle korunmayı önerir.
 - Grubu bir arada tutun, çocukları sürekli gözünüzün önünde bulundurun.
 - Yangın geçene kadar sakin kalmaya çalışın ve yetkililer söylemeden geri dönmeyin.
 
